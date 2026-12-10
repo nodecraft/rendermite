@@ -25,8 +25,8 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="preconnect" href="https://assets.rendermite.dev">
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@700&display=swap">
-	<link rel="stylesheet" href="https://assets.rendermite.dev/icons/26.3/rc-minecraft-64.css">
-	<link rel="stylesheet" href="/styles.css">
+	<link rel="preload" href="https://assets.rendermite.dev/versions.json" as="fetch" crossorigin>
+	<link rel="stylesheet" href="/styles.css" id="site-styles">
 	<script src="/main.js" type="module"></script>
 	<script defer data-domain="rendermite.dev" src="https://analytics.nodecraft.com/js/script.js"></script>
 </head>
@@ -54,7 +54,7 @@
 			<div class="hero-copy">
 				<p class="eyebrow">Open source &middot; MIT</p>
 				<h1>rendermite</h1>
-				<p class="lede">Minecraft item icons that match the inventory. Every version from 1.0 to 26.3, thousands of mods, rendered in seconds and served free from a CDN.</p>
+				<p class="lede">Minecraft item icons that match the inventory. Every version from 1.0 to <span data-latest-version>the latest release</span>, thousands of mods, rendered in seconds and served free from a CDN.</p>
 
 				<div class="install">
 					<code id="install-cmd">npm install @nodecraft/rendermite</code>
@@ -71,7 +71,7 @@
 				<div class="inventory-panel">
 					<div class="inventory-head">
 						<span>Inventory</span>
-						<span class="chip">26.3</span>
+						<span class="chip" data-latest-version>Latest</span>
 					</div>
 
 					<ul class="slots" aria-label="Vanilla items">
@@ -249,7 +249,7 @@
 							<button class="copy" type="button" data-copy="#snippet-css">Copy</button>
 						</div>
 						<pre><code id="snippet-css">&lt;link rel="stylesheet"
-  href="https://assets.rendermite.dev/icons/26.3/rc-minecraft-64.css"&gt;
+  href="https://assets.rendermite.dev/icons/<span data-latest-version>version</span>/rc-minecraft-64.css"&gt;
 
 &lt;span class="rc-item rc-minecraft_diamond_sword rc-enchanted"&gt;&lt;/span&gt;
 &lt;span class="rc-item rc-minecraft_crossbow
@@ -279,31 +279,15 @@
 						</div>
 						<div class="field">
 							<label for="lookup-version">Version</label>
-							<select id="lookup-version" name="version">
-								<option selected>26.3</option>
-								<option>26.2</option>
-								<option>26.1.2</option>
-								<option>1.21.11</option>
-								<option>1.21.8</option>
-								<option>1.21.1</option>
-								<option>1.20.6</option>
-								<option>1.20.1</option>
-								<option>1.19.2</option>
-								<option>1.18.2</option>
-								<option>1.16.5</option>
-								<option>1.12.2</option>
-								<option>1.8.9</option>
-								<option>1.7.10</option>
-								<option>1.2.5</option>
-							</select>
+							<select id="lookup-version" name="version"></select>
 						</div>
 						<div class="lookup-result">
 							<div class="lookup-preview">
-								<img id="lookup-img" src="https://assets.rendermite.dev/icons/26.3/items/minecraft/diamond_sword.webp" alt="Icon preview" width="64" height="64">
+								<img id="lookup-img" alt="Icon preview" width="64" height="64" data-state="missing">
 							</div>
 							<div class="lookup-url">
-								<code id="lookup-url">https://assets.rendermite.dev/icons/26.3/items/minecraft/diamond_sword.webp</code>
-								<p class="lookup-status" id="lookup-status" role="status">Vanilla icon from 26.3.</p>
+								<code id="lookup-url"></code>
+								<p class="lookup-status" id="lookup-status" role="status">Loading versions…</p>
 							</div>
 							<button class="copy" type="button" data-copy="#lookup-url">Copy</button>
 						</div>

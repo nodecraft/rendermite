@@ -70,7 +70,31 @@ function setupCopyButtons() {
 	}
 }
 
-function setupLookup() {
+async function loadVersions() {
+	const response = await fetch(`${ASSETS}/versions.json`);
+	if (!response.ok) {
+		throw new Error(`versions.json returned ${response.status}`);
+	}
+	const { versions } = await response.json();
+	if (!Array.isArray(versions) || versions.length === 0) {
+		throw new Error('versions.json lists no versions');
+	}
+	return versions;
+}
+
+// The newest version comes from the CDN so a new release shows up without editing the page.
+function applyLatestVersion(latest) {
+	const icons = document.createElement('link');
+	icons.rel = 'stylesheet';
+	icons.href = `${ASSETS}/icons/${latest}/rc-minecraft-64.css`;
+	// Ahead of the site stylesheet so its .rc-item overrides keep winning.
+	document.querySelector('#site-styles').before(icons);
+	for (const element of document.querySelectorAll('[data-latest-version]')) {
+		element.textContent = latest;
+	}
+}
+
+function setupLookup(versions) {
 	const form = document.querySelector('#lookup');
 	const idInput = document.querySelector('#lookup-id');
 	const versionSelect = document.querySelector('#lookup-version');
@@ -123,8 +147,19 @@ function setupLookup() {
 	});
 	idInput.addEventListener('change', update);
 	versionSelect.addEventListener('change', update);
+
+	versionSelect.append(...versions.map(version => new Option(version)));
+	update();
 }
 
 setupTooltips();
 setupCopyButtons();
-setupLookup();
+try {
+	const versions = await loadVersions();
+	applyLatestVersion(versions[0]);
+	setupLookup(versions);
+} catch {
+	const status = document.querySelector('#lookup-status');
+	status.textContent = 'Could not load the version list from assets.rendermite.dev. Try again in a moment.';
+	status.dataset.state = 'error';
+}
