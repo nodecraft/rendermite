@@ -15,7 +15,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { eraFor, jarPath, readCatalog } from './corpus.ts';
 import { builtinPackPath } from '../../src/builtin.ts';
 import { prepareModResources } from '../../src/mods/prepare.ts';
 import { encodeIcon } from '../../src/output/encode.ts';
@@ -23,6 +22,7 @@ import { ItemPipeline } from '../../src/render/pipeline.ts';
 import { JarResourceManager } from '../../src/resources/jar.ts';
 import { ResourceLocator } from '../../src/resources/locator.ts';
 import { ensureVanillaJar } from '../../test/fixtures/index.ts';
+import { eraFor, jarPath, readCatalog } from './corpus.ts';
 
 const args = process.argv.slice(2);
 const wantPng = args[0] === '--png';

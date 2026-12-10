@@ -14,20 +14,20 @@
  * shipped dark.
  */
 
-import { blockBehaviour } from './block-behaviour.ts';
-import { alwaysInvisible, constantFluidOf, overrideOf } from './block-overrides.ts';
-import { extractBlockLight } from './light-bytecode.ts';
 import { parseClassFile } from '../entities/classfile.ts';
 import { MappingsUnavailableError, remapDescriptor, resolveMappings } from '../entities/mappings.ts';
 import { readAhead } from '../resources/read-ahead.ts';
 import { compareVersions } from '../versions/prepare.ts';
+import { blockBehaviour } from './block-behaviour.ts';
+import { alwaysInvisible, constantFluidOf, overrideOf } from './block-overrides.ts';
+import { extractBlockLight } from './light-bytecode.ts';
 
-import type { BlockBehaviour } from './block-behaviour.ts';
-import type { LightCodeSource, LightGetter, MemberReference } from './light-bytecode.ts';
-import type { BlockPackLight } from './pack-format.ts';
 import type { ClassFile } from '../entities/classfile.ts';
 import type { ClassSource } from '../entities/jar-classes.ts';
 import type { Mappings } from '../entities/mappings.ts';
+import type { BlockBehaviour } from './block-behaviour.ts';
+import type { LightCodeSource, LightGetter, MemberReference } from './light-bytecode.ts';
+import type { BlockPackLight } from './pack-format.ts';
 
 export interface CollectBlockLightOptions {
 	version: string;

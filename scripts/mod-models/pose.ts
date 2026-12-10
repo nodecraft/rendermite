@@ -157,7 +157,8 @@ export function decompose(linear: number[]): Decomposed {
 	}
 
 	// R = Rz(c) * Ry(b) * Rx(a), so r20 = -sin(b) and the rest follows.
-	const [r00, r01, r02, r10, r11, r12, r20, r21, r22] = rotation;
+	const [r00] = rotation;
+	const [r10, r11, r12, r20, r21, r22] = rotation.slice(3);
 	const clamped = Math.min(1, Math.max(-1, -r20));
 	const beta = Math.asin(clamped);
 	let alpha: number;

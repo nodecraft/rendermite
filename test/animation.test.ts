@@ -3,7 +3,6 @@ import { existsSync } from 'node:fs';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
-import { vanillaJar } from './fixtures/index.ts';
 import { ModelLoader } from '../src/models/loader.ts';
 import { encodeAnimatedIcon } from '../src/output/encode.ts';
 import { minifyStylesheet } from '../src/output/minify.ts';
@@ -12,6 +11,7 @@ import { JarResourceManager } from '../src/resources/jar.ts';
 import { ResourceLocator } from '../src/resources/locator.ts';
 import { MapResourceManager } from '../src/resources/synthetic.ts';
 import { TextureLoader } from '../src/textures/loader.ts';
+import { vanillaJar } from './fixtures/index.ts';
 
 const assetsJar = vanillaJar('1.21.8');
 const hasFixture = existsSync(assetsJar);
@@ -186,7 +186,7 @@ describe('frame delays stay encodable', () => {
 	it('rounds a fractional frametime to whole milliseconds', async () => {
 		// ltc2 ships frametime 1.75, which is 87.5ms — sharp takes a uint16.
 		for (const delay of await delays(1.75)) {
-			expect(Number.isInteger(delay)).toBe(true);
+			expect(Number.isSafeInteger(delay)).toBe(true);
 		}
 	});
 

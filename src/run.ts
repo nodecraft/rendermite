@@ -10,7 +10,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 
 import { hasArmorTrims } from './dynamic/generators.ts';
@@ -360,7 +359,7 @@ function resolveWorkerCount(requested: number | undefined): number {
 
 /** The worker's own file, in whichever form this module was loaded from. */
 function workerUrl(): URL {
-	const extension = path.extname(fileURLToPath(import.meta.url)) || '.js';
+	const extension = path.extname(import.meta.filename) || '.js';
 	return new URL(`./workers/render-worker${extension}`, import.meta.url);
 }
 

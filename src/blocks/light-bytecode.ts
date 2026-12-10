@@ -28,12 +28,12 @@
  * dark block.
  */
 
+import { parseDescriptor } from '../entities/model-bytecode.ts';
 import { statedMapColor } from './block-behaviour.ts';
 import { instructions } from './entity-sizes.ts';
-import { parseDescriptor } from '../entities/model-bytecode.ts';
 
-import type { BlockPackLight } from './pack-format.ts';
 import type { ClassFile } from '../entities/classfile.ts';
+import type { BlockPackLight } from './pack-format.ts';
 
 /** A member reference as the constant pool spells it. */
 export interface MemberReference {
@@ -458,7 +458,7 @@ class Interpreter {
 				const from = inputs.find(value => value.kind === 'array' || (value.kind === 'object' && value.handle.items));
 				created.items = from?.kind === 'array'
 					? [...from.items]
-					: (from?.kind === 'object' ? [...from.handle.items ?? []] : inputs.filter(value => value.kind !== 'unknown'));
+					: (from?.kind === 'object' ? [...(from.handle.items ?? [])] : inputs.filter(value => value.kind !== 'unknown'));
 			}
 			if (returns.endsWith('Map;')) {
 				/*
@@ -572,7 +572,7 @@ class Interpreter {
 		if (created.type !== null && LIST_CLASSES.test(created.type)) {
 			// `new ArrayList<>(other)` starts with the other's elements; `new ArrayList<>()` with none
 			const from = args.find(arg => arg.kind === 'array' || (arg.kind === 'object' && arg.handle.items));
-			created.items = from?.kind === 'array' ? [...from.items] : (from?.kind === 'object' ? [...from.handle.items ?? []] : []);
+			created.items = from?.kind === 'array' ? [...from.items] : (from?.kind === 'object' ? [...(from.handle.items ?? [])] : []);
 			return;
 		}
 		/*

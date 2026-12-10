@@ -5,12 +5,12 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
-import { vanillaJar } from './fixtures/index.ts';
 import { ModelLoader } from '../src/models/loader.ts';
 import { toByteTexture } from '../src/render/blend.ts';
 import { renderModel } from '../src/render/renderer.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
 import { TextureLoader } from '../src/textures/loader.ts';
+import { vanillaJar } from './fixtures/index.ts';
 
 import type { Texture } from '../src/textures/loader.ts';
 

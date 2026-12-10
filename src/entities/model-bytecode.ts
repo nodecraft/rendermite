@@ -916,10 +916,12 @@ class Interpreter {
 					at += op === 0xBC ? 1 : 2;
 					const length = this.pop();
 					const size = length.kind === 'number' ? Math.min(Math.max(length.value, 0), MAX_ARRAY) : 0;
-					this.push({ kind: 'array',
+					this.push({
+						kind: 'array',
 						items: Array.from({ length: size }, () => {
 							return { kind: 'unknown' as const };
-						}) });
+						}),
+					});
 					break;
 				}
 				case op === 0xC0: {

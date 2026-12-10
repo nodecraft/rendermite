@@ -8,6 +8,7 @@
 
 import { describe, test } from 'vitest';
 
+import { fixturesDir, vanillaJar } from '../test/fixtures/index.ts';
 import { BENCH_VERSION } from './global-setup.ts';
 import {
 	JarClassReader,
@@ -22,7 +23,6 @@ import {
 	loadModelCode,
 	parseClassFile,
 } from './subject.ts';
-import { fixturesDir, vanillaJar } from '../test/fixtures/index.ts';
 
 import type { ExtractedModel, Part } from './subject.ts';
 

@@ -4,6 +4,7 @@
  * at size × quality then box-downscaled, matching upstream ItemRenderTask.
  */
 
+import { resolveTexture } from '../models/loader.ts';
 import { blendPixel, tintTexture, toFloatTexture } from './blend.ts';
 import { combineFaceBuffers } from './compose.ts';
 import { createShadeCache, faceMaxZ, renderFace } from './face.ts';
@@ -13,18 +14,17 @@ import { lightsForProfile } from './lighting.ts';
 import { renderObjModel } from './obj.ts';
 import { createFaceBuffer } from './rasterizer.ts';
 import { displayMatrix, identity, multiply } from './vector.ts';
-import { resolveTexture } from '../models/loader.ts';
 
+import type { ResolvedModel } from '../models/loader.ts';
+import type { ResourceLocator } from '../resources/locator.ts';
+import type { ResourceManager } from '../resources/manager.ts';
+import type { AnimatedTexture, Texture, TextureLoader } from '../textures/loader.ts';
 import type { FloatTexture } from './blend.ts';
 import type { FaceShadeCache, RenderableFace, TintColor } from './face.ts';
 import type { FaceGeometry } from './geometry.ts';
 import type { LightingProfileName } from './lighting.ts';
 import type { FaceBuffer } from './rasterizer.ts';
 import type { Mat4, Vec3 } from './vector.ts';
-import type { ResolvedModel } from '../models/loader.ts';
-import type { ResourceLocator } from '../resources/locator.ts';
-import type { ResourceManager } from '../resources/manager.ts';
-import type { AnimatedTexture, Texture, TextureLoader } from '../textures/loader.ts';
 
 export interface AnimationLimits {
 	/** Emitted frames per icon (default 128). */

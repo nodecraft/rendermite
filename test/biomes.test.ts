@@ -10,7 +10,6 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { fixtureModJar } from './fixtures/mods.ts';
 import {
 	LEGACY_BIOMES,
 	buildBiomeClimates,
@@ -19,6 +18,7 @@ import {
 } from '../src/blocks/biomes.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
 import { MapResourceManager } from '../src/resources/synthetic.ts';
+import { fixtureModJar } from './fixtures/mods.ts';
 
 describe('parseBiomeClimate', () => {
 	it('reads the climate and the colours a datapack states', () => {

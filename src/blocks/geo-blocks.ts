@@ -3,9 +3,9 @@
 import { geoToFaces, parseGeo } from '../render/geo.ts';
 import { ResourceLocator } from '../resources/locator.ts';
 
+import type { ResourceManager } from '../resources/manager.ts';
 import type { MeshGroup } from './obj-mesh.ts';
 import type { BlockPackModel } from './pack-format.ts';
-import type { ResourceManager } from '../resources/manager.ts';
 
 interface GeoBlockResource {
 	geo: string;

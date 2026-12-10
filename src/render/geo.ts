@@ -7,21 +7,21 @@
  * is auto-fitted into the unit cube and given the standard block gui pose.
  */
 
+import { ResourceLocator } from '../resources/locator.ts';
 import { toFloatTexture } from './blend.ts';
 import { combineFaceBuffers } from './compose.ts';
 import { createShadeCache, faceMaxZ, renderFace } from './face.ts';
 import { lightsForProfile } from './lighting.ts';
 import { createFaceBuffer } from './rasterizer.ts';
 import { displayMatrix } from './vector.ts';
-import { ResourceLocator } from '../resources/locator.ts';
 
+import type { ResourceManager } from '../resources/manager.ts';
+import type { TextureLoader } from '../textures/loader.ts';
 import type { FloatTexture } from './blend.ts';
 import type { RenderableFace } from './face.ts';
 import type { FaceGeometry } from './geometry.ts';
 import type { RenderOptions } from './renderer.ts';
 import type { Vec3 } from './vector.ts';
-import type { ResourceManager } from '../resources/manager.ts';
-import type { TextureLoader } from '../textures/loader.ts';
 
 interface GeoCube {
 	origin?: number[];

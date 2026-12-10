@@ -19,7 +19,6 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
-import { ensureModrinthJar, fixturesDir, vanillaJar } from './fixtures/index.ts';
 import { vanillaBiomesFor } from '../src/blocks/biomes.ts';
 import { exportBlockPack } from '../src/blocks/export.ts';
 import { builtinPackPath } from '../src/builtin.ts';
@@ -27,6 +26,7 @@ import { JarClassReader } from '../src/entities/jar-classes.ts';
 import { prepareModResources } from '../src/mods/prepare.ts';
 import { MapResourceManager } from '../src/resources/synthetic.ts';
 import { prepareVersionResources } from '../src/versions/prepare.ts';
+import { ensureModrinthJar, fixturesDir, vanillaJar } from './fixtures/index.ts';
 
 import type { BlockPackResult } from '../src/blocks/export.ts';
 import type { EquipmentPack } from '../src/blocks/pack-format.ts';
@@ -123,10 +123,10 @@ function unexpectedFailures(pack: Pack, modded = false): BlockPackResult['failur
 			return false;
 		}
 		const matches = (allowed: { kind: string; reason: RegExp; }): boolean => allowed.kind === failure.kind && allowed.reason.test(failure.reason);
-		if (ASSET_ALLOWANCES.some(matches)) {
+		if (ASSET_ALLOWANCES.some(allowed => matches(allowed))) {
 			return false;
 		}
-		return !modded || !MODDED_ALLOWANCES.some(matches);
+		return !modded || !MODDED_ALLOWANCES.some(allowed => matches(allowed));
 	});
 }
 
@@ -998,7 +998,7 @@ describe.skipIf(!online)('modded block pack', () => {
 			expect(fromItemModels.length).toBeGreaterThan(10);
 			for (const failure of fromItemModels) {
 				const definition = pack.blockStates[failure.id];
-				const drawn = [...definition.variants ?? [], ...definition.multipart ?? []]
+				const drawn = [...(definition.variants ?? []), ...(definition.multipart ?? [])]
 					.flatMap(entry => entry.apply);
 				expect(drawn.some(variant => pack.models[variant.model].elements.length > 0)).toBe(true);
 			}

@@ -14,13 +14,13 @@
  * a missing sprite means the consumer draws a box instead) leave it off.
  */
 
-import { packAtlas } from './atlas-pack.ts';
 import { ResourceLocator } from '../resources/locator.ts';
 import { readAhead } from '../resources/read-ahead.ts';
+import { packAtlas } from './atlas-pack.ts';
 
+import type { Texture, TextureLoader } from '../textures/loader.ts';
 import type { PackedPage } from './atlas-pack.ts';
 import type { BlockPackRenderLayer, BlockPackSprite, BlockPackSpriteFrame } from './pack-format.ts';
-import type { Texture, TextureLoader } from '../textures/loader.ts';
 
 /**
  * Vanilla's own id for the missing-texture sprite. A face whose texture does

@@ -5,12 +5,12 @@
  * the form `<ns>:<name>`.
  */
 
-import { InvalidItemDefinitionError, evaluateItemModel } from './definition.ts';
 import { identity } from '../render/vector.ts';
 import { ResourceLocator } from '../resources/locator.ts';
+import { InvalidItemDefinitionError, evaluateItemModel } from './definition.ts';
 
-import type { ItemProperties, ItemRenderInstruction } from './definition.ts';
 import type { ResourceManager } from '../resources/manager.ts';
+import type { ItemProperties, ItemRenderInstruction } from './definition.ts';
 
 export class ItemResolutionError extends Error {}
 

@@ -21,10 +21,10 @@ import { langRegistry, resolveItem } from '../items/discovery.ts';
 import { resolveTexture } from '../models/loader.ts';
 import { resolveTints } from '../render/tints.ts';
 
-import type { ItemPackEntry, ItemPackLayer } from './pack-format.ts';
 import type { ModelLoader } from '../models/loader.ts';
 import type { ResourceManager } from '../resources/manager.ts';
 import type { TextureLoader } from '../textures/loader.ts';
+import type { ItemPackEntry, ItemPackLayer } from './pack-format.ts';
 
 /** The builtin parent whose geometry the client generates from flat layers. */
 const GENERATED = 'builtin/generated';

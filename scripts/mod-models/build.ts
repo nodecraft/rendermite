@@ -201,17 +201,19 @@ const BOTANIA_SPECS: ItemSpec[] = [
 		// renderCrystal draws these through a *_PYLON_GLOW render type, which is
 		// fullbright; the ring goes through the plain entity type.
 		groups: [
-			{ parts: [
-				'shardrft',
-				'shardlbt',
-				'shardrbt',
-				'shardlft',
-				'shardrfb',
-				'shardlbb',
-				'shardrbb',
-				'shardlfb',
-			],
-			emissive: true },
+			{
+				parts: [
+					'shardrft',
+					'shardlbt',
+					'shardrbt',
+					'shardlft',
+					'shardrfb',
+					'shardlbb',
+					'shardrbb',
+					'shardlfb',
+				],
+				emissive: true,
+			},
 			{},
 		],
 	},
@@ -225,17 +227,19 @@ const BOTANIA_SPECS: ItemSpec[] = [
 		// renderCrystal draws these through a *_PYLON_GLOW render type, which is
 		// fullbright; the ring goes through the plain entity type.
 		groups: [
-			{ parts: [
-				'shardrft',
-				'shardlbt',
-				'shardrbt',
-				'shardlft',
-				'shardrfb',
-				'shardlbb',
-				'shardrbb',
-				'shardlfb',
-			],
-			emissive: true },
+			{
+				parts: [
+					'shardrft',
+					'shardlbt',
+					'shardrbt',
+					'shardlft',
+					'shardrfb',
+					'shardlbb',
+					'shardrbb',
+					'shardlfb',
+				],
+				emissive: true,
+			},
 			{},
 		],
 	},

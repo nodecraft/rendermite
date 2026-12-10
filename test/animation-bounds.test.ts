@@ -47,8 +47,8 @@ async function animatedItem(layers: Layer[]): Promise<{ models: ModelLoader; tex
 		resources.set('textureMeta', name, JSON.stringify({
 			animation: {
 				frametime: layer.frametime ?? 1,
-				...layer.frameList && { frames: layer.frameList },
-				...layer.interpolate && { interpolate: true },
+				...(layer.frameList && { frames: layer.frameList }),
+				...(layer.interpolate && { interpolate: true }),
 			},
 		}));
 	}
@@ -65,7 +65,7 @@ async function render(layers: Layer[], maxFrames?: number) {
 		size: 16,
 		quality: 1,
 		lightingProfile: 'modern',
-		...maxFrames !== undefined && { animation: { maxFrames } },
+		...(maxFrames !== undefined && { animation: { maxFrames } }),
 	});
 }
 

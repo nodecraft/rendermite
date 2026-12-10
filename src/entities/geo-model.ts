@@ -28,13 +28,13 @@
  * evaluator that draws these models in production, and this is the only one that agrees.
  */
 
+import type { ParsedGeo } from '../render/geo.ts';
 import type {
 	Cube,
 	CubeFace,
 	ExtractedModel,
 	Part,
 } from './model.ts';
-import type { ParsedGeo } from '../render/geo.ts';
 
 /** Where a `ModelPart`'s origin sits above the feet, in pixels: 1.5 blocks. */
 const FEET = 24;

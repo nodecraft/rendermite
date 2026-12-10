@@ -2,11 +2,11 @@ import { existsSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { vanillaJar } from './fixtures/index.ts';
 import { ModelLoader, resolveTexture, salvageJson } from '../src/models/loader.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
 import { LayeredResourceManager } from '../src/resources/manager.ts';
 import { MapResourceManager } from '../src/resources/synthetic.ts';
+import { vanillaJar } from './fixtures/index.ts';
 
 import type { ResolvedModel } from '../src/models/loader.ts';
 import type { ResourceManager } from '../src/resources/manager.ts';
@@ -164,7 +164,8 @@ describe('override-only models', () => {
 				overrides: [{ predicate: { 'example:loading': 0 }, model: 'example:item/skin' }],
 			}));
 		const settled = await Promise.race([
-			new ModelLoader(resources).load('example:item/skin').then(() => 'settled', () => 'settled'),
+			new ModelLoader(resources).load('example:item/skin').then(() => 'settled')
+				.catch(() => 'settled'),
 			new Promise((resolve) => {
 				setTimeout(() => resolve('hung'), 2000);
 			}),

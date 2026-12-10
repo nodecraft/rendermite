@@ -13,12 +13,12 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { fixturesDir, vanillaJar } from './fixtures/index.ts';
 import { blockLightLevel } from '../src/blocks/light-eval.ts';
 import { collectBlockLight, vanillaLightAt } from '../src/blocks/light.ts';
 import { JarClassReader } from '../src/entities/jar-classes.ts';
 import { parseMappings, remapDescriptor } from '../src/entities/mappings.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
+import { fixturesDir, vanillaJar } from './fixtures/index.ts';
 
 import type { BlockPackLight } from '../src/blocks/pack-format.ts';
 

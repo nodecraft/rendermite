@@ -12,9 +12,9 @@
  * the name because 26.x writes some as `DEBUG ? false : true`, whose second constant is the other arm.
  */
 
-import { instructions } from './entity-sizes.ts';
 import { parseClassFile } from '../entities/classfile.ts';
 import { readAhead } from '../resources/read-ahead.ts';
+import { instructions } from './entity-sizes.ts';
 
 import type { ClassFile } from '../entities/classfile.ts';
 import type { ClassSource } from '../entities/jar-classes.ts';

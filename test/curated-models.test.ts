@@ -27,7 +27,6 @@ import {
 	it,
 } from 'vitest';
 
-import { ensureVanillaJar } from './fixtures/index.ts';
 import { builtinPackPath } from '../src/builtin.ts';
 import { ModelLoader } from '../src/models/loader.ts';
 import { curatedModelOverrides } from '../src/mods/models.ts';
@@ -35,6 +34,7 @@ import { JarResourceManager } from '../src/resources/jar.ts';
 import { ResourceLocator } from '../src/resources/locator.ts';
 import { FolderResourceManager, LayeredResourceManager } from '../src/resources/manager.ts';
 import { run } from '../src/run.ts';
+import { ensureVanillaJar } from './fixtures/index.ts';
 
 import type { RunResult } from '../src/run.ts';
 

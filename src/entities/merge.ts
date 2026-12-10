@@ -10,8 +10,6 @@
 
 import type { ExtractedModel, Part } from './model.ts';
 
-type Vec3 = readonly [number, number, number];
-
 /** A root the interpreter had to invent, because a `MeshDefinition`'s root part is anonymous. */
 const SYNTHETIC_ROOT = /^part\d+$/;
 
@@ -73,6 +71,7 @@ export function mergeModels(base: ExtractedModel, extra: ExtractedModel): Extrac
  * ordinary shape before the variant.
  */
 export function dedupeCubes(model: ExtractedModel): ExtractedModel {
+	type Vec3 = readonly [number, number, number];
 	const seen = new Set<string>();
 	const round = (value: number): string => value.toFixed(4);
 	const walk = (part: Part, pivot: Vec3, rotation: Vec3): Part => {
@@ -84,11 +83,11 @@ export function dedupeCubes(model: ExtractedModel): ExtractedModel {
 		];
 		const cubes = part.cubes.filter((cube) => {
 			const key = [
-				...at.map(round),
-				...spun.map(round),
-				...cube.origin.map(round),
-				...cube.size.map(round),
-				...cube.uv.map(round),
+				...at.map(value => round(value)),
+				...spun.map(value => round(value)),
+				...cube.origin.map(value => round(value)),
+				...cube.size.map(value => round(value)),
+				...cube.uv.map(value => round(value)),
 				round(cube.inflate),
 			].join('|');
 			if (seen.has(key)) {

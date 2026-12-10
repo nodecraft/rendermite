@@ -8,9 +8,9 @@
  * wrong thing.
  */
 
+import { vanillaJar } from '../test/fixtures/index.ts';
 import { BENCH_VERSION } from './global-setup.ts';
 import { prepareSides } from './sides.ts';
-import { vanillaJar } from '../test/fixtures/index.ts';
 
 const jar = vanillaJar(BENCH_VERSION);
 const TEXTURES = [

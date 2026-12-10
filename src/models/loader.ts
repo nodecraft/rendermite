@@ -1,6 +1,7 @@
 import { LruCache } from '../resources/cache.ts';
 import { ResourceLocator } from '../resources/locator.ts';
 
+import type { ResourceManager } from '../resources/manager.ts';
 import type {
 	DisplayPosition,
 	DisplayTransformJson,
@@ -8,7 +9,6 @@ import type {
 	ModelElementJson,
 	ModelJson,
 } from './types.ts';
-import type { ResourceManager } from '../resources/manager.ts';
 
 /**
  * A model with its parent chain flattened: textures merged child-over-parent,

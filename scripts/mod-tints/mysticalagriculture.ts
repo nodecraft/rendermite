@@ -14,13 +14,13 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const AUGMENT_PACKAGE = 'com/blakebr0/mysticalagriculture/augment';
-const REGISTRY_CLASS = 'com/blakebr0/mysticalagriculture/lib/ModAugments.class';
-
 const [jar] = process.argv.slice(2);
 if (!jar) {
 	throw new Error('usage: mysticalagriculture.ts <mystical-agriculture jar>');
 }
+
+const AUGMENT_PACKAGE = 'com/blakebr0/mysticalagriculture/augment';
+const REGISTRY_CLASS = 'com/blakebr0/mysticalagriculture/lib/ModAugments.class';
 const work = path.join(import.meta.dirname, '..', '..', '.work', 'mod-tints', 'ma');
 fs.rmSync(work, { recursive: true, force: true });
 fs.mkdirSync(work, { recursive: true });

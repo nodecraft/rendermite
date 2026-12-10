@@ -8,13 +8,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { exportBlockPack } from './export.ts';
 import { builtinPackPath } from '../builtin.ts';
 import { JarClassReader, layeredClasses } from '../entities/jar-classes.ts';
 import { prepareModResources } from '../mods/prepare.ts';
 import { FolderResourceManager, LayeredResourceManager } from '../resources/manager.ts';
 import { downloadClientJar } from '../versions/download.ts';
 import { compareVersions, prepareVersionResources } from '../versions/prepare.ts';
+import { exportBlockPack } from './export.ts';
 
 import type { ClassSource } from '../entities/jar-classes.ts';
 import type { ResourceManager } from '../resources/manager.ts';

@@ -11,7 +11,6 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { ensureVanillaJar, realModJarsDir } from './fixtures/index.ts';
 import { loadAtlasResolver } from '../src/atlas/registry.ts';
 import { defaultProperties } from '../src/items/definition.ts';
 import { discoverItems, resolveItem } from '../src/items/discovery.ts';
@@ -24,6 +23,7 @@ import { resolveTints } from '../src/render/tints.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
 import { TextureLoader } from '../src/textures/loader.ts';
 import { prepareVersionResources } from '../src/versions/prepare.ts';
+import { ensureVanillaJar, realModJarsDir } from './fixtures/index.ts';
 
 import type { FloatTexture } from '../src/render/blend.ts';
 import type { Texture } from '../src/textures/loader.ts';

@@ -197,7 +197,7 @@ describe('sprite fallback for entity-drawn items', () => {
 			output: '',
 			format: 'webp',
 		});
-		return pipeline.renderFramesWithFallback('mod:charger_skull').then(() => true, () => false);
+		return pipeline.renderFramesWithFallback('mod:charger_skull').then(() => true).catch(() => false);
 	}
 
 	it('refuses an entity sheet found only by name', async () => {

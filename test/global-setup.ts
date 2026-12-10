@@ -5,9 +5,9 @@
  * machine; a fresh checkout only needs network access on the first run.
  */
 
+import { MappingsUnavailableError, downloadClientMappings } from '../src/entities/mappings.ts';
 import { ensureVanillaJar, fixturesDir } from './fixtures/index.ts';
 import { buildFixtureModJars } from './fixtures/mods.ts';
-import { MappingsUnavailableError, downloadClientMappings } from '../src/entities/mappings.ts';
 
 /** Every version the suites exercise, donors and the pre-1.6 reference included. */
 const VERSIONS = [

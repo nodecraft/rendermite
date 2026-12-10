@@ -18,6 +18,13 @@ import path from 'node:path';
 
 import sharp from 'sharp';
 
+import { loadAtlasResolver } from '../atlas/registry.ts';
+import { discoverItems } from '../items/discovery.ts';
+import { ModelLoader, resolveTexture, salvageJson } from '../models/loader.ts';
+import { CachedListingResourceManager } from '../resources/cached.ts';
+import { ResourceLocator } from '../resources/locator.ts';
+import { FolderResourceManager, LayeredResourceManager } from '../resources/manager.ts';
+import { TextureLoader } from '../textures/loader.ts';
 import { buildBiomeClimates } from './biomes.ts';
 import { INVISIBLE_BLOCKS, blockEntityGeometry, synthesizeVariants } from './block-entities.ts';
 import { collectModels, parseBlockState } from './blockstate-eval.ts';
@@ -35,14 +42,16 @@ import { buildObjMesh } from './obj-mesh.ts';
 import { MISSING_SPRITE, buildSpriteSheet } from './sprite-sheet.ts';
 import { readBlockStates } from './states.ts';
 import { UNREGISTERED_TINTS, buildBlockTints } from './tints.ts';
-import { loadAtlasResolver } from '../atlas/registry.ts';
-import { discoverItems } from '../items/discovery.ts';
-import { ModelLoader, resolveTexture, salvageJson } from '../models/loader.ts';
-import { CachedListingResourceManager } from '../resources/cached.ts';
-import { ResourceLocator } from '../resources/locator.ts';
-import { FolderResourceManager, LayeredResourceManager } from '../resources/manager.ts';
-import { TextureLoader } from '../textures/loader.ts';
 
+import type { ClassSource } from '../entities/jar-classes.ts';
+import type { ResolvedModel } from '../models/loader.ts';
+import type {
+	FaceDirectionName,
+	ModelElementJson,
+	Vec3,
+	Vec4,
+} from '../models/types.ts';
+import type { ResourceManager } from '../resources/manager.ts';
 import type { BlockModelVariant, BlockStateDefinition, BlockStateVariantCase } from './blockstate-eval.ts';
 import type {
 	BlockPackAdvancementsFile,
@@ -69,15 +78,6 @@ import type {
 	BlockPackVariant,
 	ItemPackEntry,
 } from './pack-format.ts';
-import type { ClassSource } from '../entities/jar-classes.ts';
-import type { ResolvedModel } from '../models/loader.ts';
-import type {
-	FaceDirectionName,
-	ModelElementJson,
-	Vec3,
-	Vec4,
-} from '../models/types.ts';
-import type { ResourceManager } from '../resources/manager.ts';
 
 export interface ExportBlockPackOptions {
 	resources: ResourceManager;
@@ -496,7 +496,7 @@ export async function exportBlockPack(options: ExportBlockPackOptions): Promise<
 	const modelRefs = new Set<string>();
 	const blockLocators: ResourceLocator[] = [];
 	for (const namespace of namespaces) {
-		blockLocators.push(...await resources.listResources('blockstate', namespace));
+		blockLocators.push(...(await resources.listResources('blockstate', namespace)));
 	}
 	let done = 0;
 	for (const locator of blockLocators) {
