@@ -10,9 +10,9 @@
  * impressively fast time for doing nothing.
  */
 
+import { vanillaJar } from '../test/fixtures/index.ts';
 import { BENCH_VERSION } from './global-setup.ts';
 import { prepareSides } from './sides.ts';
-import { vanillaJar } from '../test/fixtures/index.ts';
 
 import type { FaceBuffer, RenderOptions, ResolvedModel } from './subject.ts';
 

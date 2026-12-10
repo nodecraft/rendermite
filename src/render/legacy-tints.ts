@@ -8,8 +8,8 @@
 
 import { ResourceLocator } from '../resources/locator.ts';
 
-import type { TintColor } from './face.ts';
 import type { TextureLoader } from '../textures/loader.ts';
+import type { TintColor } from './face.ts';
 
 const FOLIAGE_MODELS = new Set([
 	'block/oak_leaves',

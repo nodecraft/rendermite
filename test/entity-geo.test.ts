@@ -13,7 +13,6 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { ensureModrinthJar, ensureVanillaJar, fixturesDir } from './fixtures/index.ts';
 import { findGeoForEntity } from '../src/blocks/entity-geo.ts';
 import { collectEntityGeometry } from '../src/blocks/entity-models.ts';
 import { geoToModel } from '../src/entities/geo-model.ts';
@@ -21,11 +20,12 @@ import { JarClassReader } from '../src/entities/jar-classes.ts';
 import { geoToFaces, parseGeo } from '../src/render/geo.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
 import { ResourceLocator } from '../src/resources/locator.ts';
+import { ensureModrinthJar, ensureVanillaJar, fixturesDir } from './fixtures/index.ts';
 
-import type { ModrinthSpec } from './fixtures/index.ts';
 import type { EntityPackCube, EntityPackPart } from '../src/blocks/pack-format.ts';
 import type { Part } from '../src/entities/model.ts';
 import type { ParsedGeo } from '../src/render/geo.ts';
+import type { ModrinthSpec } from './fixtures/index.ts';
 
 type Vec = [number, number, number];
 

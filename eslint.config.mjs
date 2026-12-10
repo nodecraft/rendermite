@@ -31,6 +31,9 @@ export default [
 
 			// Hoisted function declarations are safe; variables/classes stay strict.
 			'@typescript-eslint/no-use-before-define': ['error', { functions: false }],
+
+			// Item definitions and loader models are nested JSON trees; a depth-guarded recursive walk mirrors their shape better than a loop.
+			'unicorn/no-useless-recursion': 'off',
 		},
 	},
 

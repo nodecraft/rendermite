@@ -13,17 +13,17 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { fixturesDir, vanillaJar } from './fixtures/index.ts';
 import { blockLightLevel } from '../src/blocks/light-eval.ts';
 import { collectBlockLight, vanillaLightAt } from '../src/blocks/light.ts';
 import { JarClassReader } from '../src/entities/jar-classes.ts';
 import { parseMappings, remapDescriptor } from '../src/entities/mappings.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
+import { fixturesDir, vanillaJar } from './fixtures/index.ts';
 
 import type { BlockPackLight } from '../src/blocks/pack-format.ts';
 
 /** Every version the fixtures hold from the pack's floor up; each is a different jar to read. */
-const VERSIONS = ['1.13.2', '1.14.4', '1.15.2', '1.16.5', '1.17.1', '1.18.2', '1.19.4', '1.20.4', '1.21.1', '1.21.4', '1.21.8', '1.21.11', '26.1.2', '26.2', '26.3', '26.4-snapshot-4'];
+const VERSIONS = ['1.13.2', '1.14.4', '1.15.2', '1.16.5', '1.17.1', '1.18.2', '1.19.4', '1.20.4', '1.21.1', '1.21.4', '1.21.8', '1.21.11', '26.1.2', '26.2', '26.3', '26.4'];
 
 async function extract(version: string): Promise<{ light: Record<string, BlockPackLight>; failures: Array<{ id: string; reason: string; }>; blockIds: string[]; }> {
 	const jar = vanillaJar(version);

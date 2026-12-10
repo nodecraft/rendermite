@@ -41,7 +41,7 @@ function staticValue(tint: TintDefinition): unknown {
 
 /** Whether a static value actually paints (null/-1 are vanilla's "leave this layer alone"). */
 function paints(value: unknown): boolean {
-	return value !== undefined && value !== null && value !== -1;
+	return !([undefined, null, -1] as unknown[]).includes(value);
 }
 
 export interface HarvestTintsOptions {

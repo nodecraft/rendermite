@@ -8,7 +8,6 @@
  * across item kinds.
  */
 
-import { renderModel } from './renderer.ts';
 import {
 	DYE_COLORS,
 	HEAD_LAYOUTS,
@@ -20,13 +19,14 @@ import {
 	tokens,
 } from '../resources/entity-textures.ts';
 import { ResourceLocator } from '../resources/locator.ts';
+import { renderModel } from './renderer.ts';
 
-import type { FloatTexture } from './blend.ts';
-import type { TintColor } from './face.ts';
-import type { RenderOptions } from './renderer.ts';
 import type { ModelLoader, ResolvedModel } from '../models/loader.ts';
 import type { ResourceManager } from '../resources/manager.ts';
 import type { TextureLoader } from '../textures/loader.ts';
+import type { FloatTexture } from './blend.ts';
+import type { TintColor } from './face.ts';
+import type { RenderOptions } from './renderer.ts';
 
 /**
  * An item's English display name, slugified, or null. Mods do not always put the

@@ -201,7 +201,7 @@ export async function collectEntitySizes(options: {
 	const idsByPath = new Map<string, string[]>();
 	for (const id of options.entityIds) {
 		const path = id.slice(id.indexOf(':') + 1);
-		idsByPath.set(path, [...idsByPath.get(path) ?? [], id]);
+		idsByPath.set(path, [...(idsByPath.get(path) ?? []), id]);
 	}
 	const vanillaClass = (name: string): boolean => name.startsWith('net/minecraft/') || mappings.originalOf.has(name.replaceAll('/', '.'));
 	const resolveId = (name: string, owner: string): string | null => {

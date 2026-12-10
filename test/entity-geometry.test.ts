@@ -13,7 +13,6 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { vanillaJar } from './fixtures/index.ts';
 import { parseClassFile } from '../src/entities/classfile.ts';
 import { extractInheritedModel } from '../src/entities/inherit.ts';
 import { JarClassReader, layeredClasses } from '../src/entities/jar-classes.ts';
@@ -28,6 +27,7 @@ import { mergeModels } from '../src/entities/merge.ts';
 import { loadModelCode } from '../src/entities/model-code.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
 import { ResourceLocator } from '../src/resources/locator.ts';
+import { vanillaJar } from './fixtures/index.ts';
 
 import type { ClassSource } from '../src/entities/jar-classes.ts';
 import type { ExtractedModel, Part } from '../src/entities/model.ts';
@@ -237,7 +237,12 @@ describe('the cow, from an obfuscated jar', () => {
 			// And the hierarchy is a quadruped's
 			const bones = (model as ExtractedModel).parts.flatMap(part => bonesOf(part));
 			expect(bones).toEqual(expect.arrayContaining([
-				'body', 'head', 'right_hind_leg', 'left_hind_leg', 'right_front_leg', 'left_front_leg',
+				'body',
+				'head',
+				'right_hind_leg',
+				'left_hind_leg',
+				'right_front_leg',
+				'left_front_leg',
 			]));
 			/*
 			 * The head, on its neck, with its horns. This is the regression guard for the named-box overload

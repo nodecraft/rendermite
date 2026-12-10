@@ -5,9 +5,9 @@
 
 import { ResourceLocator } from '../resources/locator.ts';
 
-import type { TintColor } from './face.ts';
 import type { TintDefinition } from '../items/definition.ts';
 import type { TextureLoader } from '../textures/loader.ts';
+import type { TintColor } from './face.ts';
 
 export class InvalidTinterDefinitionError extends Error {}
 

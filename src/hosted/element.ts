@@ -1,4 +1,5 @@
 /// <reference lib="dom" />
+import { ENCHANTED_EFFECT_ITEMS } from '../output/css-contract.ts';
 import { createHostedClient } from './client.ts';
 import {
 	HOSTED_BASE_URL,
@@ -7,7 +8,6 @@ import {
 	parseItemId,
 	qualify,
 } from './urls.ts';
-import { ENCHANTED_EFFECT_ITEMS } from '../output/css-contract.ts';
 
 import type { HostedClient } from './client.ts';
 

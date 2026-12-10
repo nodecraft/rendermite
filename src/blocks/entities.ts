@@ -22,9 +22,9 @@
 import { findMobTexture, isOverlayPath, tokens } from '../resources/entity-textures.ts';
 import { ResourceLocator } from '../resources/locator.ts';
 
-import type { EntityPackEntry } from './pack-format.ts';
 import type { ResourceManager } from '../resources/manager.ts';
 import type { Texture, TextureLoader } from '../textures/loader.ts';
+import type { EntityPackEntry } from './pack-format.ts';
 
 /** `entity.<ns>.<name>`, and only the plain ones: a deeper key is a subtitle or a variant label. */
 const ENTITY_KEY_SEGMENTS = 3;
@@ -211,7 +211,7 @@ export async function collectEntities(options: CollectEntitiesOptions): Promise<
 
 	const types: Array<{ id: string; name: string; }> = [];
 	for (const namespace of options.namespaces) {
-		types.push(...await entityTypesOf(resources, namespace));
+		types.push(...(await entityTypesOf(resources, namespace)));
 	}
 	let done = 0;
 	for (const type of types.toSorted((left, right) => left.id.localeCompare(right.id))) {

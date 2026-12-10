@@ -9,6 +9,17 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { loadAtlasResolver } from '../atlas/registry.ts';
+import { builtinDynamicResources } from '../dynamic/generators.ts';
+import { blockStateTransform, defaultBlockStateModel } from '../items/blockstate.ts';
+import { defaultProperties } from '../items/definition.ts';
+import { resolveItem } from '../items/discovery.ts';
+import { ModelLoader } from '../models/loader.ts';
+import { encodeAnimatedIcon } from '../output/encode.ts';
+import { CachedListingResourceManager } from '../resources/cached.ts';
+import { ResourceLocator } from '../resources/locator.ts';
+import { FolderResourceManager, LayeredResourceManager } from '../resources/manager.ts';
+import { TextureLoader } from '../textures/loader.ts';
 import { blendPixel, toFloatTexture } from './blend.ts';
 import {
 	dyeVariantName,
@@ -26,24 +37,13 @@ import {
 	renderModelFrames,
 } from './renderer.ts';
 import { resolveTints } from './tints.ts';
-import { loadAtlasResolver } from '../atlas/registry.ts';
-import { builtinDynamicResources } from '../dynamic/generators.ts';
-import { blockStateTransform, defaultBlockStateModel } from '../items/blockstate.ts';
-import { defaultProperties } from '../items/definition.ts';
-import { resolveItem } from '../items/discovery.ts';
-import { ModelLoader } from '../models/loader.ts';
-import { encodeAnimatedIcon } from '../output/encode.ts';
-import { CachedListingResourceManager } from '../resources/cached.ts';
-import { ResourceLocator } from '../resources/locator.ts';
-import { FolderResourceManager, LayeredResourceManager } from '../resources/manager.ts';
-import { TextureLoader } from '../textures/loader.ts';
 
-import type { FloatTexture } from './blend.ts';
-import type { LightingProfileName } from './lighting.ts';
-import type { AnimationLimits } from './renderer.ts';
 import type { ResolvedBlockState } from '../items/blockstate.ts';
 import type { ResourceManager } from '../resources/manager.ts';
 import type { Texture } from '../textures/loader.ts';
+import type { FloatTexture } from './blend.ts';
+import type { LightingProfileName } from './lighting.ts';
+import type { AnimationLimits } from './renderer.ts';
 
 export interface PipelineSettings {
 	builtin?: string;
@@ -283,7 +283,7 @@ export class ItemPipeline {
 	 */
 	async renderFramesWithFallback(id: string): Promise<RenderedFrames & { usedFallback: boolean; }> {
 		try {
-			return { ...await this.renderFrames(id), usedFallback: false };
+			return { ...(await this.renderFrames(id)), usedFallback: false };
 		} catch (err) {
 			const { size, quality, lightingProfile, builtin } = this.settings;
 			const { resources, models, textures } = this;

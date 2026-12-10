@@ -15,12 +15,6 @@ import {
 } from 'vitest';
 
 import {
-	bareImports,
-	bundleEntry,
-	root,
-	walkBuilt,
-} from './entry-bundle.ts';
-import {
 	createHostedClient,
 	defineItemElement,
 	iconClass,
@@ -28,6 +22,12 @@ import {
 	stylesheetUrls,
 } from '../src/hosted.ts';
 import { itemClass } from '../src/output/stylesheet.ts';
+import {
+	bareImports,
+	bundleEntry,
+	root,
+	walkBuilt,
+} from './entry-bundle.ts';
 
 import type { HostedItemRegistry } from '../src/hosted.ts';
 

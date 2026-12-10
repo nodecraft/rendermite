@@ -183,7 +183,7 @@ export class LayeredResourceManager implements ResourceManager {
 	async getAllResources(kind: ResourceKindName, locator: ResourceLocator): Promise<Buffer[]> {
 		const all: Buffer[] = [];
 		for (const layer of this.layers) {
-			all.push(...await layer.getAllResources(kind, locator));
+			all.push(...(await layer.getAllResources(kind, locator)));
 		}
 		return all;
 	}

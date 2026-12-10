@@ -190,7 +190,10 @@ export class PalettedPermutationsSource implements AtlasSource {
 		const data = new Uint8ClampedArray(base.data);
 		for (let offset = 0; offset < data.length; offset += 4) {
 			const index = keyPalette.get(PalettedPermutationsSource.encode(
-				data[offset], data[offset + 1], data[offset + 2], data[offset + 3],
+				data[offset],
+				data[offset + 1],
+				data[offset + 2],
+				data[offset + 3],
 			));
 			if (index === undefined) {
 				continue;

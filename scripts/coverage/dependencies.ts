@@ -11,8 +11,8 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
-import { DEPENDENCY_PATH, jarPath, readCatalog } from './corpus.ts';
 import { JarResourceManager } from '../../src/resources/jar.ts';
+import { DEPENDENCY_PATH, jarPath, readCatalog } from './corpus.ts';
 
 /** Loader and platform ids that are never a renderable jar in the corpus. */
 const PLATFORM = new Set([
@@ -87,7 +87,7 @@ function metadata(jar: string): { ids: string[]; depends: string[]; } | null {
 		try {
 			const json = JSON.parse(fabric) as { id?: string; provides?: string[]; depends?: Record<string, unknown>; };
 			return {
-				ids: [json.id, ...json.provides ?? []].filter((id): id is string => typeof id === 'string'),
+				ids: [json.id, ...(json.provides ?? [])].filter((id): id is string => typeof id === 'string'),
 				depends: Object.keys(json.depends ?? {}).filter(id => !PLATFORM.has(id)),
 			};
 		} catch {
@@ -147,7 +147,7 @@ for (const slug of Object.keys(catalog)) {
 		continue;
 	}
 	for (const id of meta.ids) {
-		index.provides[id] = [...index.provides[id] ?? [], slug];
+		index.provides[id] = [...(index.provides[id] ?? []), slug];
 	}
 	const inferred = await referencedNamespaces(jar, new Set(meta.ids));
 	index.needs[slug] = [...new Set([...meta.depends, ...inferred])];

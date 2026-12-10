@@ -6,6 +6,8 @@
  * (per-triangle painter buffers would be quadratic in triangle count).
  */
 
+import { resolveTexture } from '../models/loader.ts';
+import { ResourceLocator } from '../resources/locator.ts';
 import { cloneFloatTexture, darkenTexture, toFloatTexture } from './blend.ts';
 import { blendPixel } from './blend.ts';
 import { lightsForProfile } from './lighting.ts';
@@ -27,15 +29,13 @@ import {
 	sub,
 	transformVector,
 } from './vector.ts';
-import { resolveTexture } from '../models/loader.ts';
-import { ResourceLocator } from '../resources/locator.ts';
 
-import type { FaceShading, FloatTexture } from './blend.ts';
-import type { RenderOptions } from './renderer.ts';
-import type { Vec3 } from './vector.ts';
 import type { ResolvedModel } from '../models/loader.ts';
 import type { ResourceManager } from '../resources/manager.ts';
 import type { TextureLoader } from '../textures/loader.ts';
+import type { FaceShading, FloatTexture } from './blend.ts';
+import type { RenderOptions } from './renderer.ts';
+import type { Vec3 } from './vector.ts';
 
 /** RGBA float channels, 8 bytes each. */
 const FLOAT_BYTES_PER_TEXEL = 32;

@@ -22,14 +22,14 @@ import {
 	it,
 } from 'vitest';
 
-import { ensureVanillaJar } from './fixtures/index.ts';
-import { fixtureModJar } from './fixtures/mods.ts';
 import { builtinPackPath } from '../src/builtin.ts';
 import { describeResources, restoreResources } from '../src/resources/descriptor.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
 import { FolderResourceManager, LayeredResourceManager } from '../src/resources/manager.ts';
 import { MapResourceManager } from '../src/resources/synthetic.ts';
 import { run } from '../src/run.ts';
+import { ensureVanillaJar } from './fixtures/index.ts';
+import { fixtureModJar } from './fixtures/mods.ts';
 
 import type { ResourceManager } from '../src/resources/manager.ts';
 import type { RunResult } from '../src/run.ts';

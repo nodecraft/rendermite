@@ -12,8 +12,6 @@
  * carries no entity geometry — which is the honest answer rather than a silent gap.
  */
 
-import { findGeoForEntity } from './entity-geo.ts';
-import { EQUIPMENT_SLOTS } from './pack-format.ts';
 import { parseClassFile } from '../entities/classfile.ts';
 import { ancestryOf, extractInheritedModel } from '../entities/inherit.ts';
 import { buildModelNameIndex, classReader, linkEntityModel } from '../entities/link.ts';
@@ -21,19 +19,21 @@ import { MappingsUnavailableError, resolveMappings } from '../entities/mappings.
 import { extractArmourMesh, extractModel } from '../entities/model-bytecode.ts';
 import { loadModelCode } from '../entities/model-code.ts';
 import { ResourceLocator } from '../resources/locator.ts';
+import { findGeoForEntity } from './entity-geo.ts';
+import { EQUIPMENT_SLOTS } from './pack-format.ts';
 
-import type {
-	EntityPackModel,
-	EntityPackPart,
-	EquipmentPack,
-	EquipmentSlot,
-} from './pack-format.ts';
 import type { ClassFile } from '../entities/classfile.ts';
 import type { ClassSource } from '../entities/jar-classes.ts';
 import type { Mappings } from '../entities/mappings.ts';
 import type { ModelCode } from '../entities/model-code.ts';
 import type { ExtractedModel, Part } from '../entities/model.ts';
 import type { ResourceManager } from '../resources/manager.ts';
+import type {
+	EntityPackModel,
+	EntityPackPart,
+	EquipmentPack,
+	EquipmentSlot,
+} from './pack-format.ts';
 
 export interface EntityGeometryResult {
 	/** Model id (the class it came from) → geometry. */

@@ -5,8 +5,6 @@ import {
 	it,
 } from 'vitest';
 
-import { ensureVanillaJar } from './fixtures/index.ts';
-import { fixtureModJar } from './fixtures/mods.ts';
 import { loadAtlasResolver } from '../src/atlas/registry.ts';
 import { defaultProperties } from '../src/items/definition.ts';
 import { discoverItems, resolveItem } from '../src/items/discovery.ts';
@@ -19,6 +17,8 @@ import { resolveTints } from '../src/render/tints.ts';
 import { JarResourceManager } from '../src/resources/jar.ts';
 import { TextureLoader } from '../src/textures/loader.ts';
 import { prepareVersionResources } from '../src/versions/prepare.ts';
+import { ensureVanillaJar } from './fixtures/index.ts';
+import { fixtureModJar } from './fixtures/mods.ts';
 
 import type { ModPreparation } from '../src/mods/prepare.ts';
 import type { FloatTexture } from '../src/render/blend.ts';

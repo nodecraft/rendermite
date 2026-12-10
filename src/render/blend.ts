@@ -40,7 +40,7 @@ export function toByteTexture(texture: FloatTexture): Texture {
 	// eslint-disable-next-line unicorn/no-for-loop -- hot path: .entries() allocates per element
 	for (let i = 0; i < src.length; i++) {
 		const value = src[i];
-		// eslint-disable-next-line unicorn/no-nested-ternary, unicorn/prefer-math-min-max -- hot path: ternary is faster than Math.min
+		// eslint-disable-next-line unicorn/no-nested-ternary -- hot path: ternary is faster than Math.min
 		const clamped = value < 0 ? 0 : value > 1 ? 1 : value;
 		data[i] = BYTE_LUT[Math.round(clamped * 65535)];
 	}
@@ -79,18 +79,18 @@ export function blendPixel(dst: Float64Array, offset: number, sr: number, sg: nu
 	}
 	const dstWeight = da * (1 - sa);
 	let v = (sr * sa + dst[offset] * dstWeight) / ra;
-	// eslint-disable-next-line unicorn/no-nested-ternary, unicorn/prefer-math-min-max -- hot path: ternary avoids Math.min call overhead
+	// eslint-disable-next-line unicorn/no-nested-ternary -- hot path: ternary avoids Math.min call overhead
 	v = v < 0 ? 0 : v > 1 ? 1 : v;
 	dst[offset] = Math.round(v * 65535) / 65535;
 	v = (sg * sa + dst[offset + 1] * dstWeight) / ra;
-	// eslint-disable-next-line unicorn/no-nested-ternary, unicorn/prefer-math-min-max
+	// eslint-disable-next-line unicorn/no-nested-ternary
 	v = v < 0 ? 0 : v > 1 ? 1 : v;
 	dst[offset + 1] = Math.round(v * 65535) / 65535;
 	v = (sb * sa + dst[offset + 2] * dstWeight) / ra;
-	// eslint-disable-next-line unicorn/no-nested-ternary, unicorn/prefer-math-min-max
+	// eslint-disable-next-line unicorn/no-nested-ternary
 	v = v < 0 ? 0 : v > 1 ? 1 : v;
 	dst[offset + 2] = Math.round(v * 65535) / 65535;
-	// eslint-disable-next-line unicorn/no-nested-ternary, unicorn/prefer-math-min-max
+	// eslint-disable-next-line unicorn/no-nested-ternary
 	v = ra < 0 ? 0 : ra > 1 ? 1 : ra;
 	dst[offset + 3] = Math.round(v * 65535) / 65535;
 }

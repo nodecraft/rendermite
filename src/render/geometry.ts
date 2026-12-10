@@ -4,8 +4,8 @@
  * (which mutates the shared corner vectors), quads and UV rects per face direction.
  */
 
-import type { Vec3 } from './vector.ts';
 import type { ElementRotationJson, FaceDirectionName, ModelElementJson } from '../models/types.ts';
+import type { Vec3 } from './vector.ts';
 
 export interface FaceGeometry {
 	direction: FaceDirectionName;

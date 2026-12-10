@@ -6,13 +6,13 @@
  * emits rules pointing at missing files.
  */
 
-import { ENCHANTED_EFFECT_ITEMS } from './css-contract.ts';
 import {
 	ARMOR_ITEM_TYPES,
 	POTTERY_SHERDS,
 	TRIM_DARKER_MATERIALS,
 	TRIM_MATERIALS,
 } from '../dynamic/generators.ts';
+import { ENCHANTED_EFFECT_ITEMS } from './css-contract.ts';
 
 import type { ItemStyle } from './stylesheet.ts';
 

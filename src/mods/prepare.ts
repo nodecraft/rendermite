@@ -5,11 +5,11 @@
  * jar already held), plus synthesized item models per namespace.
  */
 
+import { JarResourceManager, UnsafeJarError } from '../resources/jar.ts';
+import { LayeredResourceManager } from '../resources/manager.ts';
 import { curatedModelOverrides } from './models.ts';
 import { synthesizeItemModels } from './synthesize.ts';
 import { curatedTintOverrides, harvestTintOverrides } from './tints.ts';
-import { JarResourceManager, UnsafeJarError } from '../resources/jar.ts';
-import { LayeredResourceManager } from '../resources/manager.ts';
 
 import type { ResourceManager } from '../resources/manager.ts';
 

@@ -11,11 +11,11 @@ import { deflateSync } from 'node:zlib';
 
 import { describe, expect, it } from 'vitest';
 
-import { vanillaJar } from './fixtures/index.ts';
 import { collectEntities, entityTypesOf } from '../src/blocks/entities.ts';
 import { MapResourceManager } from '../src/resources/synthetic.ts';
 import { TextureLoader } from '../src/textures/loader.ts';
 import { prepareVersionResources } from '../src/versions/prepare.ts';
+import { vanillaJar } from './fixtures/index.ts';
 
 import type { ResourceManager } from '../src/resources/manager.ts';
 

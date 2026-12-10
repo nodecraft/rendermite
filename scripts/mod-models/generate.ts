@@ -10,6 +10,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { JarResourceManager } from '../../src/resources/jar.ts';
+import { ResourceLocator } from '../../src/resources/locator.ts';
 import { extractPartTables } from './extract.ts';
 import {
 	compose,
@@ -17,10 +19,8 @@ import {
 	poseTransform,
 	rotationMatrix,
 } from './pose.ts';
-import { JarResourceManager } from '../../src/resources/jar.ts';
-import { ResourceLocator } from '../../src/resources/locator.ts';
 
-import type { Cube, Part, PartTable } from './extract.ts';
+import type { Part } from './extract.ts';
 import type { PoseOp, Transform } from './pose.ts';
 
 export interface Group {
@@ -148,7 +148,7 @@ export async function buildModel(spec: ItemSpec, root: string): Promise<number> 
 	const groups = spec.groups ?? [{}];
 	const skip = new Set(spec.skip);
 	const baseOps = spec.pose ?? DEFAULT_POSE;
-	const poseFor = (name: string, instance: Repeat): Transform => poseTransform([...baseOps, ...spec.partPoses?.[name] ?? [], ...instance.pose ?? []]);
+	const poseFor = (name: string, instance: Repeat): Transform => poseTransform([...baseOps, ...(spec.partPoses?.[name] ?? []), ...(instance.pose ?? [])]);
 	// A part's pose is relative to its parent, so the whole ancestry composes
 	// root-first. Flat models (every Mekanism and Botania one) have no parents
 	// and so are unchanged by this; Ad Astra's rockets nest three deep.
@@ -221,7 +221,7 @@ export async function buildModel(spec: ItemSpec, root: string): Promise<number> 
 						round((boxZ + depth + grow) * scale + origin[2]),
 					],
 					rotation: {
-						origin: origin.map(round),
+						origin: origin.map(value => round(value)),
 						...(round(euler[0]) && { x: round(euler[0]) }),
 						...(round(euler[1]) && { y: round(euler[1]) }),
 						z: round(euler[2]),

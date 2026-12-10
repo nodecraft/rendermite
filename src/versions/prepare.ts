@@ -10,11 +10,11 @@
  * - <1.6 — reshaped legacy textures (see legacy-reshape.ts) + donor geometry.
  */
 
-import { reshapeLegacyAssets } from './legacy-reshape.ts';
 import { JarResourceManager } from '../resources/jar.ts';
 import { ResourceLocator } from '../resources/locator.ts';
 import { FolderResourceManager, LayeredResourceManager } from '../resources/manager.ts';
 import { KindFilteredResourceManager, MapResourceManager } from '../resources/synthetic.ts';
+import { reshapeLegacyAssets } from './legacy-reshape.ts';
 
 import type { ResourceManager } from '../resources/manager.ts';
 

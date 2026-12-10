@@ -43,7 +43,7 @@ export class CachedListingResourceManager implements ResourceManager {
 			listing.catch(() => this.listings.delete(key));
 		}
 		// A copy, because callers own the array they are handed
-		return [...await listing];
+		return [...(await listing)];
 	}
 
 	async listNamespaces(): Promise<string[]> {
@@ -54,7 +54,7 @@ export class CachedListingResourceManager implements ResourceManager {
 				this.namespaces = null;
 			});
 		}
-		return [...await this.namespaces];
+		return [...(await this.namespaces)];
 	}
 
 	describe(): ResourceDescriptor | null {

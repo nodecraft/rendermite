@@ -91,12 +91,12 @@ export async function encodeAnimatedIcon(
 	// encodes on libvips at once.
 	const pages: Buffer[] = [];
 	for (let start = 0; start < frames.length; start += PAGE_ENCODE_BATCH) {
-		pages.push(...await Promise.all(frames.slice(start, start + PAGE_ENCODE_BATCH).map((frame) => {
+		pages.push(...(await Promise.all(frames.slice(start, start + PAGE_ENCODE_BATCH).map((frame) => {
 			const bytes = toByteTexture(frame);
 			return sharp(Buffer.from(bytes.data.buffer, bytes.data.byteOffset, bytes.data.length), {
 				raw: { width, height, channels: 4 },
 			}).png({ compressionLevel: 0 }).toBuffer();
-		})));
+		}))));
 	}
 	const animated = () => sharp(pages, { join: { animated: true } });
 

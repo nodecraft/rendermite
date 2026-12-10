@@ -112,7 +112,7 @@ run(process.execPath, [
 	'--reporter=json',
 	'--outputFile',
 	report,
-	...values.filter ? ['-t', values.filter] : [],
+	...(values.filter ? ['-t', values.filter] : []),
 ], {
 	env: {
 		...process.env,

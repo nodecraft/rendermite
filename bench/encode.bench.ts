@@ -13,6 +13,7 @@
  * Setup is top-level because Vitest does not run suite hooks in benchmark mode.
  */
 
+import { vanillaJar } from '../test/fixtures/index.ts';
 import { BENCH_VERSION } from './global-setup.ts';
 import { prepareSides } from './sides.ts';
 import {
@@ -23,7 +24,6 @@ import {
 	renderModelFrames,
 	resolveItem,
 } from './subject.ts';
-import { vanillaJar } from '../test/fixtures/index.ts';
 
 import type { FloatTexture } from './subject.ts';
 

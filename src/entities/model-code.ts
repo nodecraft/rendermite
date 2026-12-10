@@ -11,8 +11,8 @@
  * are already loaded to find the model classes at all.
  */
 
-import { parseClassFile } from './classfile.ts';
 import { readAhead } from '../resources/read-ahead.ts';
+import { parseClassFile } from './classfile.ts';
 
 import type { ClassFile } from './classfile.ts';
 

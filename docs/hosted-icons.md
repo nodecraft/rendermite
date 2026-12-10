@@ -95,7 +95,7 @@ import { createHostedClient } from '@nodecraft/rendermite/hosted';
 
 const hosted = createHostedClient();
 
-await hosted.latestVersion();            // '26.3'
+await hosted.latestVersion();            // newest in versions.json, e.g. '26.4'
 await hosted.versions();                 // newest first
 await hosted.namespaces();               // every mod namespace on the CDN
 await hosted.items('1.21.8');            // items-1.21.8.json, typed

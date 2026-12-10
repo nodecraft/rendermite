@@ -11,6 +11,12 @@
  */
 import fs from 'node:fs';
 
+import { builtinPackPath } from '../../src/builtin.ts';
+import { discoverItems } from '../../src/items/discovery.ts';
+import { LOADER_NAMESPACES, prepareModResources } from '../../src/mods/prepare.ts';
+import { ItemPipeline } from '../../src/render/pipeline.ts';
+import { JarResourceManager } from '../../src/resources/jar.ts';
+import { ensureVanillaJar } from '../../test/fixtures/index.ts';
 import {
 	DEPENDENCY_PATH,
 	eraFor,
@@ -18,12 +24,6 @@ import {
 	readCatalog,
 	readJson,
 } from './corpus.ts';
-import { builtinPackPath } from '../../src/builtin.ts';
-import { discoverItems } from '../../src/items/discovery.ts';
-import { LOADER_NAMESPACES, prepareModResources } from '../../src/mods/prepare.ts';
-import { ItemPipeline } from '../../src/render/pipeline.ts';
-import { JarResourceManager } from '../../src/resources/jar.ts';
-import { ensureVanillaJar } from '../../test/fixtures/index.ts';
 
 import type { DependencyIndex } from './dependencies.ts';
 

@@ -10,8 +10,8 @@
 
 import { instructions } from './entity-sizes.ts';
 
-import type { MemberReference } from './light-bytecode.ts';
 import type { ClassFile } from '../entities/classfile.ts';
+import type { MemberReference } from './light-bytecode.ts';
 
 export interface OverrideSource {
 	resolve: (internalName: string) => ClassFile | null;

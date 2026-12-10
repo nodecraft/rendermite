@@ -7,7 +7,6 @@
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
-import { ensureModrinthJar, ensureVanillaJar } from './fixtures/index.ts';
 import { modModelPackPath } from '../src/builtin.ts';
 import { defaultProperties } from '../src/items/definition.ts';
 import { resolveItem } from '../src/items/discovery.ts';
@@ -21,6 +20,7 @@ import { ResourceLocator } from '../src/resources/locator.ts';
 import { FolderResourceManager } from '../src/resources/manager.ts';
 import { MapResourceManager } from '../src/resources/synthetic.ts';
 import { TextureLoader } from '../src/textures/loader.ts';
+import { ensureModrinthJar, ensureVanillaJar } from './fixtures/index.ts';
 
 import type { ModelElementJson } from '../src/models/types.ts';
 import type { ResourceManager } from '../src/resources/manager.ts';

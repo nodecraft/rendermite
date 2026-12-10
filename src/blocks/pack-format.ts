@@ -9,6 +9,12 @@
  * drift: a field added to the emit without being added here fails to compile.
  */
 
+import type {
+	FaceDirectionName,
+	ModelElementJson,
+	Vec3,
+	Vec4,
+} from '../models/types.ts';
 import type { BiomeClimatePack } from './biomes.ts';
 import type { BlockBehaviour } from './block-behaviour.ts';
 import type { BlockStateMultipartCase, BlockStateVariantCase } from './blockstate-eval.ts';
@@ -18,12 +24,6 @@ import type { NamePack } from './names.ts';
 import type { MeshGroup } from './obj-mesh.ts';
 import type { BlockStatesPack } from './states.ts';
 import type { BlockTintPack } from './tints.ts';
-import type {
-	FaceDirectionName,
-	ModelElementJson,
-	Vec3,
-	Vec4,
-} from '../models/types.ts';
 
 /** How a sprite's alpha classifies it, inferred because assets rarely say. */
 export type BlockPackRenderLayer = 'solid' | 'cutout' | 'translucent';

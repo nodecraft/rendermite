@@ -5,12 +5,12 @@
  * warning rather than failing the run (mods ship experimental types).
  */
 
-import { PalettedPermutationsSource, createAtlasResolver, parseAtlasSources } from './sources.ts';
 import { ResourceLocator } from '../resources/locator.ts';
+import { PalettedPermutationsSource, createAtlasResolver, parseAtlasSources } from './sources.ts';
 
-import type { AtlasResolver, AtlasSource, AtlasSourceEntry } from './sources.ts';
 import type { ResourceManager } from '../resources/manager.ts';
 import type { Texture } from '../textures/loader.ts';
+import type { AtlasResolver, AtlasSource, AtlasSourceEntry } from './sources.ts';
 
 /**
  * Some mods generate flat item-trim permutations in code rather than declaring

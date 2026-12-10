@@ -11,11 +11,11 @@
  * substitution table, which are the same problem seen from two directions.
  */
 
-import { ResourceLocator } from './locator.ts';
 import { overlaySheets } from '../textures/overlay.ts';
+import { ResourceLocator } from './locator.ts';
 
-import type { ResourceManager } from './manager.ts';
 import type { TextureLoader } from '../textures/loader.ts';
+import type { ResourceManager } from './manager.ts';
 
 /** Tokens too generic to identify a texture on their own. */
 const FILLER_TOKENS = new Set(['chest', 'chests', 'crate', 'crates', 'trapped', 'big', 'small', 'the', 'of']);
@@ -203,7 +203,7 @@ export async function findBedTexture(
 			continue;
 		}
 		const candidate = tokens(locator.path);
-		let score = hasDye ? 0 : (candidate.includes('undyed') ? 1 : 0);
+		let score = !hasDye && candidate.includes('undyed') ? 1 : 0;
 		for (const token of wanted) {
 			if (candidate.includes(token)) {
 				score++;
@@ -379,7 +379,7 @@ export async function findFluidStill(
 	blockName: string,
 ): Promise<ResourceLocator | null> {
 	const wanted = tokens(blockName.replace(/_?(?:fluid|liquid|block|source)$/, ''))
-		.filter(token => token !== 'fluid' && token !== 'liquid' && token !== 'block');
+		.filter(token => !['fluid', 'liquid', 'block'].includes(token));
 	if (wanted.length === 0) {
 		return null;
 	}

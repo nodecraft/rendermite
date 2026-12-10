@@ -3,9 +3,9 @@
 import { parseObj } from '../render/obj.ts';
 import { ResourceLocator } from '../resources/locator.ts';
 
+import type { ResourceManager } from '../resources/manager.ts';
 import type { MeshGroup } from './obj-mesh.ts';
 import type { BlockPackModel } from './pack-format.ts';
-import type { ResourceManager } from '../resources/manager.ts';
 
 const BLOCK_UNITS = 16;
 
