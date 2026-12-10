@@ -374,7 +374,7 @@ describe('armor trim availability', () => {
 		['1.12.2', false],
 		['1.21.8', true],
 		['26.3', true],
-		['26.4-snapshot-4', true],
+		['26.4', true],
 	];
 	it.each(cases.filter(([version]) => existsSync(jar(version))))('%s has trims: %s', async (version, expected) => {
 		expect(await hasArmorTrims(new JarResourceManager(jar(version)))).toBe(expected);
