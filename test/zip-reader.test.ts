@@ -5,6 +5,7 @@
  * a hand-rolled end-of-directory search.
  */
 
+import { randomBytes } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 import {
 	mkdtemp,
@@ -24,7 +25,7 @@ import {
 } from 'vitest';
 import { ZipFile } from 'yazl';
 
-import { openZip } from '../src/resources/zip-reader.ts';
+import { openZip, readEntry as readWholeEntry } from '../src/resources/zip-reader.ts';
 
 import type { Entry, ZipFile as YauzlZipFile } from 'yauzl';
 
@@ -135,5 +136,52 @@ describe('openZip', () => {
 	it('falls back to yauzl for anything that is not a zip', async () => {
 		await expect(openZip(path.join(directory, 'not-a-zip.bin'))).rejects.toThrow();
 		await expect(openZip(path.join(directory, 'missing.zip'))).rejects.toThrow();
+	});
+});
+
+describe('readEntry', () => {
+	it('reads stored and compressed entries whole', async () => {
+		const zip = await openZip(path.join(directory, 'plain.zip'));
+		for (const [name, entry] of await collectEntries(zip)) {
+			const contents = await readWholeEntry(zip, entry);
+			expect(contents.toString('utf8')).toBe(CONTENTS[name]);
+		}
+		zip.close();
+	});
+
+	it('reads an entry too large for the single-read path', async () => {
+		const file = path.join(directory, 'large.zip');
+		const contents = randomBytes(3 * 1024 * 1024);
+		const archive = new ZipFile();
+		archive.addBuffer(contents, 'assets/test/large.bin');
+		archive.end();
+		await new Promise<void>((resolve, reject) => {
+			archive.outputStream.pipe(createWriteStream(file)).on('close', resolve).on('error', reject);
+		});
+		const zip = await openZip(file);
+		const entries = await collectEntries(zip);
+		const read = await readWholeEntry(zip, entries.get('assets/test/large.bin')!);
+		expect(read.equals(contents)).toBe(true);
+		zip.close();
+	});
+
+	it.each([-1, 1])('rejects an entry whose stated size is off by %i, as yauzl does', async (offset) => {
+		const zip = await openZip(path.join(directory, 'plain.zip'));
+		const entries = await collectEntries(zip);
+		const entry = entries.get('assets/test/models/item/b.json')!;
+		entry.uncompressedSize += offset;
+		await expect(readWholeEntry(zip, entry)).rejects.toThrow(/bytes in the stream/);
+		zip.close();
+	});
+
+	it('finishes reads already under way when the zip closes, and refuses later ones', async () => {
+		const zip = await openZip(path.join(directory, 'plain.zip'));
+		const entries = await collectEntries(zip);
+		const entry = entries.get('assets/test/models/item/b.json')!;
+		const underWay = readWholeEntry(zip, entry);
+		zip.close();
+		const contents = await underWay;
+		expect(contents.toString('utf8')).toBe(CONTENTS['assets/test/models/item/b.json']);
+		await expect(readWholeEntry(zip, entry)).rejects.toThrow('closed');
 	});
 });

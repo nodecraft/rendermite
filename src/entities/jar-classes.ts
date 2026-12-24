@@ -12,7 +12,7 @@
  */
 
 import { UnsafeJarError, isUnsafeEntryPath } from '../resources/jar.ts';
-import { openZip } from '../resources/zip-reader.ts';
+import { openZip, readEntry } from '../resources/zip-reader.ts';
 
 import type { Entry, ZipFile } from 'yauzl';
 
@@ -130,20 +130,8 @@ export class JarClassReader {
 		if (!entry) {
 			return null;
 		}
-		return await new Promise((resolve, reject) => {
-			index.zip.openReadStream(entry, (err, stream) => {
-				if (err) {
-					reject(err);
-					return;
-				}
-				const chunks: Buffer[] = [];
-				stream.on('data', (chunk) => {
-					chunks.push(chunk as Buffer);
-				});
-				stream.on('end', () => resolve(new Uint8Array(Buffer.concat(chunks))));
-				stream.on('error', reject);
-			});
-		});
+		const contents = await readEntry(index.zip, entry);
+		return new Uint8Array(contents.buffer, contents.byteOffset, contents.length);
 	}
 
 	async close(): Promise<void> {

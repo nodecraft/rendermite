@@ -6,7 +6,7 @@
 
 import { ResourceLocator } from './locator.ts';
 import { ResourceKind } from './manager.ts';
-import { openZip } from './zip-reader.ts';
+import { openZip, readEntry } from './zip-reader.ts';
 
 import type { ResourceDescriptor } from './descriptor.ts';
 import type { ResourceKindName, ResourceManager } from './manager.ts';
@@ -92,20 +92,7 @@ export class JarResourceManager implements ResourceManager {
 		if (!entry) {
 			return null;
 		}
-		return new Promise((resolve, reject) => {
-			index.zip.openReadStream(entry, (err, stream) => {
-				if (err) {
-					reject(err);
-					return;
-				}
-				const chunks: Buffer[] = [];
-				stream.on('data', (chunk) => {
-					chunks.push(chunk as Buffer);
-				});
-				stream.on('end', () => resolve(Buffer.concat(chunks)));
-				stream.on('error', reject);
-			});
-		});
+		return readEntry(index.zip, entry);
 	}
 
 	async hasResource(kind: ResourceKindName, locator: ResourceLocator): Promise<boolean> {
