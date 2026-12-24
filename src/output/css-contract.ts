@@ -10,6 +10,9 @@ export const ENCHANTED_EFFECT_ITEMS: ReadonlySet<string> = new Set([
 	'minecraft:enchanted_golden_apple',
 	'minecraft:enchanted_book',
 	'minecraft:written_book',
+	'minecraft:nether_star',
+	'minecraft:end_crystal',
+	'minecraft:debug_stick',
 ]);
 
 /** The class name for an item id, as written in markup (unescaped). Ids come from mod jars, so anything outside `[\w.-]` is replaced. */

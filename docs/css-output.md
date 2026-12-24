@@ -48,8 +48,8 @@ Defaults the sheet sets:
 
 | Item | Variable | Default |
 |---|---|---|
-| leather armour | `--rc-layer-1-tint` | `#9e643f` |
-| potion, splash potion, lingering potion, tipped arrow (1.21.4+) | `--rc-layer-1-tint` | `#f800f8` |
+| leather armour | `--rc-layer-1-tint` | `#a06540` |
+| potion, splash potion, lingering potion, tipped arrow (1.21.4+) | `--rc-layer-1-tint` | `#385dc6` |
 | filled map (1.21.4 to 26.2; 26.3 dropped the markings layer) | `--rc-layer-2-tint` | `#46402e` |
 | firework star (1.21.4+) | `--rc-layer-2-tint` | `#8a8a8a` |
 
@@ -79,7 +79,8 @@ In source order:
    `.rc-enchanted` companion restores the mask so the glint is clipped to the silhouette.
    Layered items set a base image, a mask, a default tint and a `:before` overlay.
 4. The glint rule on `:after`, shared by `.rc-enchanted` and by items that always glint
-   (experience bottle, enchanted golden apple, enchanted book, written book). Upstream runs
+   (experience bottle, enchanted golden apple, enchanted book, written book, nether star, end
+   crystal, debug stick). Upstream runs
    `filter: blur(2px) contrast(200%)` on it every frame; rendermite bakes that filter into the
    texture instead, which draws the same pixels without a filter pass per item per frame. Upstream
    scrolls it linearly, repainting every glinting item at the display's refresh rate; rendermite

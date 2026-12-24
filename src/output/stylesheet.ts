@@ -25,7 +25,7 @@ export interface ItemStyle {
 	id: string;
 	/** Image path relative to output root, without extension (e.g. `items/minecraft/stone`). */
 	image: string;
-	/** Custom properties set on the base rule (e.g. --rc-layer-1-tint: #9e643f). */
+	/** Custom properties set on the base rule (e.g. --rc-layer-1-tint: #a06540). */
 	variables?: Record<string, string>;
 	/** Mask image path (defaults to none — cleared for regular items). */
 	mask?: string | null;

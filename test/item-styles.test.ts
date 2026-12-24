@@ -21,6 +21,7 @@ const rendered = new Set([
 	'_decorated_pot:pot_o_brick',
 	'_armor_trims:chestplate_trim_quartz',
 	'_armor_trims:chestplate_trim_diamond_darker',
+	'_armor_trims:helmet_trim_gold',
 	'_armor_trims:helmet_trim_gold_darker',
 	'_leather_armor:leather_boots_base',
 	'_leather_armor:leather_boots_overlay',
@@ -68,11 +69,20 @@ describe('classifyItemStyle', () => {
 		});
 	});
 
+	it('turtle helmets take trims in the plain palette', () => {
+		const style = classifyItemStyle('minecraft:turtle_helmet', rendered);
+		expect(style?.mask).toBe('items/minecraft/turtle_helmet');
+		expect(style?.variants).toContainEqual({
+			suffix: 'trim-minecraft_gold',
+			before: { image: 'items/_armor_trims/helmet_trim_gold', mask: 'items/_armor_trims/helmet_trim_gold' },
+		});
+	});
+
 	it('leather armor layers base + overlay with the default tint', () => {
 		const style = classifyItemStyle('minecraft:leather_boots', rendered);
 		expect(style?.image).toBe('items/_leather_armor/leather_boots_base');
 		expect(style?.mask).toBe('items/minecraft/leather_boots');
-		expect(style?.variables).toEqual({ '--rc-layer-1-tint': '#9e643f' });
+		expect(style?.variables).toEqual({ '--rc-layer-1-tint': '#a06540' });
 		expect(style?.before?.image).toBe('items/_leather_armor/leather_boots_overlay');
 		expect(style?.variants).toContainEqual({
 			suffix: 'trim-minecraft_quartz',
@@ -84,7 +94,7 @@ describe('classifyItemStyle', () => {
 		const style = classifyItemStyle('minecraft:potion', rendered);
 		expect(style?.image).toBe('items/minecraft/rc_potion_content');
 		expect(style?.mask).toBe('items/minecraft/potion');
-		expect(style?.variables).toEqual({ '--rc-layer-1-tint': '#f800f8' });
+		expect(style?.variables).toEqual({ '--rc-layer-1-tint': '#385dc6' });
 		expect(style?.before?.image).toBe('items/minecraft/rc_potion_bottle');
 	});
 
@@ -100,8 +110,8 @@ describe('classifyItemStyle', () => {
 		expect(style?.before?.image).toBe('items/minecraft/rc_filled_map_overlay');
 	});
 
-	it('always-enchanted items are flagged', () => {
-		expect(classifyItemStyle('minecraft:enchanted_book', rendered)?.alwaysEnchanted).toBe(true);
+	it.each(['enchanted_book', 'nether_star', 'end_crystal', 'debug_stick'])('%s always glints', (name) => {
+		expect(classifyItemStyle(`minecraft:${name}`, rendered)?.alwaysEnchanted).toBe(true);
 	});
 });
 

@@ -31,6 +31,32 @@ function colormap(center: [number, number, number]): TextureLoader {
 	} } as unknown as TextureLoader;
 }
 
+describe('grass tint', () => {
+	/** Maps where only the given pixel is coloured. */
+	function mapWithPixel(size: number, x: number, y: number): TextureLoader {
+		const data = new Uint8ClampedArray(size * size * 4);
+		data.set([10, 200, 20, 255], (y * size + x) * 4);
+		return { load: async (): Promise<Texture> => {
+			return { width: size, height: size, data };
+		} } as unknown as TextureLoader;
+	}
+
+	it('reads the pixel vanilla reads for a climate', async () => {
+		const green = { r: 10 / 255, g: 200 / 255, b: 20 / 255 };
+		// Vanilla's item definitions: (1 - 0.5) * 255 truncates to 127 on both axes.
+		expect(await resolveTint({ type: 'minecraft:grass', temperature: 0.5, downfall: 1 }, { textures: mapWithPixel(256, 127, 127) }))
+			.toEqual(green);
+		// Different axes, so a swapped lookup cannot pass.
+		expect(await resolveTint({ type: 'minecraft:grass', temperature: 1, downfall: 0 }, { textures: mapWithPixel(256, 0, 255) }))
+			.toEqual(green);
+	});
+
+	it('is magenta when the map is too small to hold the pixel', async () => {
+		expect(await resolveTint({ type: 'minecraft:grass', temperature: 0.5, downfall: 1 }, { textures: mapWithPixel(16, 8, 8) }))
+			.toEqual({ r: 1, g: 0, b: 1 });
+	});
+});
+
 describe('legacy vanilla tints', () => {
 	it('applies both spawn egg layers', async () => {
 		expect(await legacyTintsForChain(['minecraft:item/creeper_spawn_egg', 'minecraft:item/generated'], noTextures)).toEqual([

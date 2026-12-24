@@ -175,11 +175,16 @@ export async function resolveTints(
 	return colors;
 }
 
+const MAGENTA: TintColor = { r: 1, g: 0, b: 1 };
+
 function clamp01(value: number): number {
 	return value < 0 ? 0 : (Math.min(value, 1));
 }
 
-/** Sample coordinates are clamped into the map; a missing map falls back to magenta. */
+/**
+ * Vanilla reads every colormap as a flat 256-wide array whatever its real size, so the lookup
+ * does too. A missing map, or an index past the end of a small one, is magenta.
+ */
 async function sampleColorMap(
 	textures: TextureLoader,
 	locator: string,
@@ -188,11 +193,12 @@ async function sampleColorMap(
 ): Promise<TintColor> {
 	const texture = await textures.load(ResourceLocator.parse(locator));
 	if (!texture) {
-		return { r: 1, g: 0, b: 1 };
+		return MAGENTA;
 	}
-	const x = Math.min(texture.width - 1, Math.max(0, Math.floor(sampleX * texture.width)));
-	const y = Math.min(texture.height - 1, Math.max(0, Math.floor(sampleY * texture.height)));
-	const offset = (y * texture.width + x) * 4;
+	const offset = (Math.floor(sampleY * 255) * 256 + Math.floor(sampleX * 255)) * 4;
+	if (offset >= texture.data.length) {
+		return MAGENTA;
+	}
 	return {
 		r: texture.data[offset] / 255,
 		g: texture.data[offset + 1] / 255,
