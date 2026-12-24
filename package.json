@@ -47,7 +47,7 @@
 	},
 	"scripts": {
 		"build": "rimraf dist && tsdown",
-		"lint": "eslint . --fix",
+		"lint": "eslint . --fix --cache --cache-location node_modules/.cache/eslint/",
 		"lint:ci": "eslint .",
 		"test": "vitest run",
 		"bench": "vitest bench --config vitest.bench.config.ts --run",
