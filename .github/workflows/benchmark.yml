@@ -1,0 +1,73 @@
+name: Benchmarks
+# Its own workflow so it can filter on paths: it is the longest job after the tests, and nothing outside
+# these can move a number. Not a required check, so a run that never starts blocks nothing.
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "assets/**"
+      - "bench/**"
+      - "scripts/bench-*.ts"
+      - "test/fixtures/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vitest.bench.config.ts"
+      - ".github/workflows/benchmark.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  # Performance monitoring (reporting, not a gate). Both sides are measured on
+  # this runner, in one process, so full history is needed to check out the base
+  # commit: a stored number from an earlier run of main folds the difference
+  # between two machines into every delta. See bench/sides.ts.
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    name: Benchmarks
+    permissions:
+      contents: read
+      pull-requests: write # sticky benchmark comment
+    # A second push should replace an in-flight run rather than race it to the same comment
+    concurrency:
+      group: bench-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    if: ${{ !contains(github.event.pull_request.title, '[skip bench]') }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 26
+          cache: "npm"
+      - run: npm ci
+      # Benchmarks stage one vanilla jar; share the test job's fixture cache.
+      - name: Cache test fixtures
+        uses: actions/cache@v6.1.0
+        with:
+          key: fixtures-${{ hashFiles('test/global-setup.ts', 'test/fixtures/*.ts') }}
+          path: .work/fixtures
+          restore-keys: fixtures-
+      - name: Benchmark against the base commit
+        run: node --run bench:against -- --base "$BASE_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      - name: Upload raw numbers
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: bench-json
+          path: .bench/bench.json
+          if-no-files-found: warn
+          retention-days: 90
+      # Fork PRs get a read-only token, so the numbers stay in the artifact instead of a comment.
+      - name: Post benchmark comment
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          header: benchmarks
+          path: .bench/comment.md
