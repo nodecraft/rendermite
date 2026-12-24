@@ -12,7 +12,7 @@
  * the name because 26.x writes some as `DEBUG ? false : true`, whose second constant is the other arm.
  */
 
-import { parseClassFile } from '../entities/classfile.ts';
+import { sharedClassFile } from '../entities/classfile.ts';
 import { readAhead } from '../resources/read-ahead.ts';
 import { instructions } from './entity-sizes.ts';
 
@@ -57,7 +57,7 @@ export async function collectGameRules(classes: ClassSource): Promise<GameRulePa
 		}
 		let classFile: ClassFile;
 		try {
-			classFile = parseClassFile(bytes);
+			classFile = sharedClassFile(bytes);
 		} catch {
 			continue;
 		}
