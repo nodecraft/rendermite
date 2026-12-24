@@ -19,6 +19,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 import { loadAtlasResolver } from '../atlas/registry.ts';
+import { cachedClasses } from '../entities/jar-classes.ts';
 import { discoverItems } from '../items/discovery.ts';
 import { ModelLoader, resolveTexture, salvageJson } from '../models/loader.ts';
 import { CachedListingResourceManager } from '../resources/cached.ts';
@@ -481,6 +482,8 @@ export async function exportBlockPack(options: ExportBlockPackOptions): Promise<
 	const namespaces = options.namespaces ?? ['minecraft'];
 	const failures: BlockPackFailure[] = [];
 	const report = (stage: string, done: number, total: number): void => options.onProgress?.(stage, done, total);
+
+	const classes = options.classes && cachedClasses(options.classes);
 
 	const textures = new TextureLoader(resources);
 	// Not optional: paletted_permutations and unstitch sources synthesize sprites
@@ -996,13 +999,13 @@ export async function exportBlockPack(options: ExportBlockPackOptions): Promise<
 	let lightPack: BlockPackLightFile = {};
 	let behaviourPack: BlockPackBehaviourFile = {};
 	let behaviourFrom: string | undefined;
-	if (options.classes) {
+	if (classes) {
 		const blockIds = [...new Set([...blockLocators.map(locator => locator.toString()), ...Object.keys(blockStates)])];
 		const defaultStateOf = (id: string): Readonly<Record<string, string>> | null => states?.[id]?.default ?? null;
 		const collected = await collectBlockLight({
 			version,
 			cacheDir: options.cacheDir ?? output,
-			classes: options.classes,
+			classes,
 			blockIds,
 			defaultStateOf,
 			onProgress: (count, total) => report('light', count, total),
@@ -1055,7 +1058,7 @@ export async function exportBlockPack(options: ExportBlockPackOptions): Promise<
 	const nameCount = Object.keys(names.block).length + Object.keys(names.item).length;
 
 	// Game rules live in the game's code, so only a vanilla pack with a jar to read has them
-	const gameRules = options.classes && namespaces.includes('minecraft') ? await collectGameRules(options.classes) : {};
+	const gameRules = classes && namespaces.includes('minecraft') ? await collectGameRules(classes) : {};
 
 	// 6c. Full property sets and default states, read above for the light pass's default-state colours
 	const statesPack = states === null
@@ -1151,9 +1154,9 @@ export async function exportBlockPack(options: ExportBlockPackOptions): Promise<
 		 * entities that are all a `HumanoidModel` share one entry rather than carrying twenty copies of
 		 * the same boxes.
 		 */
-		if (options.classes) {
+		if (classes) {
 			const sized = await collectEntitySizes({
-				classes: options.classes,
+				classes,
 				version,
 				cacheDir: options.cacheDir ?? output,
 				entityIds: Object.keys(collected.entities),
@@ -1174,7 +1177,7 @@ export async function exportBlockPack(options: ExportBlockPackOptions): Promise<
 			const geometry = await collectEntityGeometry({
 				version,
 				cacheDir: options.cacheDir ?? output,
-				classes: options.classes,
+				classes,
 				entityIds: Object.keys(collected.entities),
 				textureOf,
 				// For the GeckoLib mobs, whose geometry is a `.geo.json` asset rather than code

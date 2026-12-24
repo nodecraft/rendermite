@@ -14,7 +14,7 @@
  * shipped dark.
  */
 
-import { parseClassFile } from '../entities/classfile.ts';
+import { sharedClassFile } from '../entities/classfile.ts';
 import { MappingsUnavailableError, remapDescriptor, resolveMappings } from '../entities/mappings.ts';
 import { readAhead } from '../resources/read-ahead.ts';
 import { compareVersions } from '../versions/prepare.ts';
@@ -426,7 +426,7 @@ export async function collectBlockLight(options: CollectBlockLightOptions): Prom
 			const raw = bytes.get(internal);
 			let classFile: ClassFile | null;
 			try {
-				classFile = raw ? parseClassFile(raw) : null;
+				classFile = raw ? sharedClassFile(raw) : null;
 			} catch {
 				classFile = null;
 			}

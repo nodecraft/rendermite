@@ -12,7 +12,7 @@
  * so it gets none. Sizes are the base ones: a baby or a large slime scales its own at runtime.
  */
 
-import { parseClassFile } from '../entities/classfile.ts';
+import { sharedClassFile } from '../entities/classfile.ts';
 import { MappingsUnavailableError, resolveMappings } from '../entities/mappings.ts';
 import { readAhead } from '../resources/read-ahead.ts';
 
@@ -154,7 +154,7 @@ export async function collectEntitySizes(options: {
 			continue;
 		}
 		try {
-			parsed.push(parseClassFile(bytes));
+			parsed.push(sharedClassFile(bytes));
 		} catch {
 			// A class this parser cannot read registers nothing it could have found anyway
 		}

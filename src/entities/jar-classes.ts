@@ -84,6 +84,32 @@ export function layeredClasses(sources: readonly ClassSource[]): ClassSource {
 	};
 }
 
+/**
+ * One source with each class read once, for an export whose light, game rule, entity size and entity
+ * geometry passes each sweep the whole jar. The light pass already needs every class in memory at once.
+ */
+export function cachedClasses(source: ClassSource): ClassSource {
+	const reads = new Map<string, Promise<Uint8Array | null>>();
+	let names: Promise<string[]> | null = null;
+	return {
+		list: async () => {
+			names ??= source.list();
+			// A copy, because callers own the array they are handed
+			return [...(await names)];
+		},
+		read: (internalName) => {
+			const key = internalName.replaceAll('.', '/');
+			let read = reads.get(key);
+			if (!read) {
+				read = source.read(key);
+				reads.set(key, read);
+			}
+			return read;
+		},
+		close: () => source.close(),
+	};
+}
+
 /** Reads class files out of one jar, by internal name. */
 export class JarClassReader {
 	private readonly jarPath: string;

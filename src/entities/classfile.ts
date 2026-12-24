@@ -76,6 +76,9 @@ export interface ClassFile {
 	invokeDynamic: (index: number) => { name: string; descriptor: string; } | null;
 }
 
+/** Shared: one decoder per constant pool string was a quarter of the cost of parsing a class. */
+const decoder = new TextDecoder('utf-8');
+
 class Reader {
 	private at = 0;
 	private readonly bytes: Uint8Array;
@@ -128,7 +131,7 @@ class Reader {
 
 	utf8(length: number): string {
 		// Modified UTF-8, but every identifier in practice is ASCII; the decoder is close enough
-		const text = new TextDecoder('utf-8').decode(this.bytes.subarray(this.at, this.at + length));
+		const text = decoder.decode(this.bytes.subarray(this.at, this.at + length));
 		this.at += length;
 		return text;
 	}
@@ -427,4 +430,17 @@ export function parseClassFile(bytes: Uint8Array): ClassFile {
 		return { name: field.name, descriptor: field.descriptor, constant: field.constant === undefined ? null : literal(field.constant) };
 	});
 	return { thisClass, superClass, constants, methods, fields, utf8, reference, literal, lambdaTarget, bootstrap, invokeDynamic };
+}
+
+/** Keyed by the bytes themselves, so a parsed class lives exactly as long as whoever holds its bytes. */
+const parsedClasses = new WeakMap<Uint8Array, ClassFile>();
+
+/** `parseClassFile` for the whole-jar sweeps, which are handed the same bytes and share one read-only result. */
+export function sharedClassFile(bytes: Uint8Array): ClassFile {
+	let classFile = parsedClasses.get(bytes);
+	if (!classFile) {
+		classFile = parseClassFile(bytes);
+		parsedClasses.set(bytes, classFile);
+	}
+	return classFile;
 }
