@@ -25,7 +25,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
+          # A pull request's merge commit and its first parent, which is all the diff below needs
+          fetch-depth: 2
           persist-credentials: false
+      # Only pull requests skip: a release waits on this job, so main always runs the suite in full.
+      # A step rather than a path filter, because this is a required check and has to report either way.
+      - name: Check whether the renderer changed
+        id: changes
+        if: github.event_name == 'pull_request'
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- . ':(exclude)website' ':(exclude)docs' ':(exclude)*.md' ':(exclude).github/workflows/website.yml'; then
+            echo "renderer=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Setup node
         uses: actions/setup-node@v7.1.0
         with:
@@ -45,6 +56,7 @@ jobs:
       - run: node --run typecheck
       - run: node --run build
       - run: node --run test
+        if: steps.changes.outputs.renderer != 'false'
         env:
           # One ceiling per worker, and vitest now runs one worker per core, so
           # this has to leave room for both inside the runner's 7GB.
@@ -64,60 +76,6 @@ jobs:
       # Pinned because Dependabot can't bump gh extensions; update it by hand.
       - run: gh extension install github/gh-actions-lock --pin v0.3.0
       - run: gh actions-lock --verify
-
-  # Performance monitoring (reporting, not a gate). Both sides are measured on
-  # this runner, in one process, so full history is needed to check out the base
-  # commit: a stored number from an earlier run of main folds the difference
-  # between two machines into every delta. See bench/sides.ts.
-  benchmark:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    name: Benchmarks
-    permissions:
-      contents: read
-      pull-requests: write # sticky benchmark comment
-    # A second push should replace an in-flight run rather than race it to the same comment
-    concurrency:
-      group: bench-${{ github.event.pull_request.number || github.ref }}
-      cancel-in-progress: true
-    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.title, '[skip bench]')
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Setup node
-        uses: actions/setup-node@v7.1.0
-        with:
-          node-version: 26
-          cache: "npm"
-      - run: npm ci
-      # Benchmarks stage one vanilla jar; share the test job's fixture cache.
-      - name: Cache test fixtures
-        uses: actions/cache@v6.1.0
-        with:
-          key: fixtures-${{ hashFiles('test/global-setup.ts', 'test/fixtures/*.ts') }}
-          path: .work/fixtures
-          restore-keys: fixtures-
-      - name: Benchmark against the base commit
-        run: node --run bench:against -- --base "$BASE_SHA"
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      - name: Upload raw numbers
-        if: always()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: bench-json
-          path: .bench/bench.json
-          if-no-files-found: warn
-          retention-days: 90
-      # Fork PRs get a read-only token, so the numbers stay in the artifact instead of a comment.
-      - name: Post benchmark comment
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
-        with:
-          header: benchmarks
-          path: .bench/comment.md
 
   release:
     runs-on: ubuntu-latest
