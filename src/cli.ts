@@ -87,7 +87,7 @@ Options:
       --builtin <dir>      override the builtin pack (defaults per era)
       --cache-dir <dir>    jar download cache (default ~/.rendermite)
       --concurrency <n>    in-flight items per thread (default 8)
-  -w, --workers <n>        render threads (default: one per core, less one)
+  -w, --workers <n>        render threads (default: one per core, less one, up to 4)
 `);
 	process.exit(values.help ? 0 : 1);
 }

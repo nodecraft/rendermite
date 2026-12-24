@@ -57,7 +57,7 @@ export interface RunOptions {
 	/** In-flight items per thread (encode overlaps on libvips' threadpool; default 8). */
 	concurrency?: number;
 	/**
-	 * Render threads. Defaults to one per core (minus the main thread). 1 renders
+	 * Render threads. Defaults to one per core (minus the main thread), up to 4. 1 renders
 	 * in-process; a resource tree that cannot be described falls back to that too.
 	 */
 	workers?: number;
@@ -346,15 +346,15 @@ export async function run(options: RunOptions): Promise<RunResult> {
 }
 
 /**
- * One thread per core less the orchestrator, capped at 8: measured throughput
- * on a 16-thread host peaks around 4-8 workers and falls off above that, where
- * per-worker asset caches and libvips threads start competing for the same cores.
+ * One thread per core less the orchestrator, capped at 4: on a 16-thread host a
+ * full vanilla run takes as long with 4 workers as with 8, since libvips fills
+ * the other cores, and each extra worker holds another 100MB of asset caches.
  */
 function resolveWorkerCount(requested: number | undefined): number {
 	if (requested !== undefined) {
 		return Math.max(1, Math.floor(requested));
 	}
-	return Math.min(8, Math.max(1, os.availableParallelism() - 1));
+	return Math.min(4, Math.max(1, os.availableParallelism() - 1));
 }
 
 /** The worker's own file, in whichever form this module was loaded from. */
