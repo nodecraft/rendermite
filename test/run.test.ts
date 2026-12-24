@@ -243,7 +243,7 @@ describe('run() tint layer sources', () => {
 		expect(result.failed).toEqual([]);
 		expect(result.rendered).toContain('minecraft:rc_potion_content');
 		expect(result.rendered).toContain('minecraft:rc_filled_map_overlay');
-		expect(css).toContain('--rc-layer-1-tint: #f800f8');
+		expect(css).toContain('--rc-layer-1-tint: #385dc6');
 		expect(css).toContain('items/minecraft/rc_filled_map_overlay.webp');
 	}, 240000);
 

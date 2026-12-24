@@ -16,7 +16,7 @@ import { ENCHANTED_EFFECT_ITEMS } from './css-contract.ts';
 
 import type { ItemStyle } from './stylesheet.ts';
 
-const ARMOR_MATERIALS = ['leather', 'copper', 'chainmail', 'iron', 'golden', 'diamond', 'netherite'] as const;
+const ARMOR_MATERIALS = ['leather', 'copper', 'chainmail', 'iron', 'golden', 'diamond', 'netherite', 'turtle'] as const;
 
 const POTIONS: Record<string, { content: string; bottle: string; }> = {
 	'minecraft:potion': { content: 'rc_potion_content', bottle: 'rc_potion_bottle' },
@@ -62,7 +62,7 @@ export function classifyItemStyle(id: string, renderedIds: ReadonlySet<string>):
 			if (renderedIds.has(layerBase)) {
 				base.image = image(layerBase);
 				base.mask = image(id);
-				base.variables = { '--rc-layer-1-tint': '#9e643f' };
+				base.variables = { '--rc-layer-1-tint': '#a06540' };
 				if (renderedIds.has(`_leather_armor:leather_${armor.type}_overlay`)) {
 					const overlay = image(`_leather_armor:leather_${armor.type}_overlay`);
 					base.before = { image: overlay, mask: overlay };
@@ -102,7 +102,7 @@ export function classifyItemStyle(id: string, renderedIds: ReadonlySet<string>):
 	if (potion && renderedIds.has(`minecraft:${potion.content}`)) {
 		base.image = image(`minecraft:${potion.content}`);
 		base.mask = image(id);
-		base.variables = { '--rc-layer-1-tint': '#f800f8' };
+		base.variables = { '--rc-layer-1-tint': '#385dc6' };
 		if (renderedIds.has(`minecraft:${potion.bottle}`)) {
 			const bottle = image(`minecraft:${potion.bottle}`);
 			base.before = { image: bottle, mask: bottle };

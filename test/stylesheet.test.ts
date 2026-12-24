@@ -25,7 +25,7 @@ describe('generateStylesheet', () => {
 			id: 'minecraft:leather_chestplate',
 			image: 'items/_leather_armor/leather_chestplate_base',
 			mask: 'items/minecraft/leather_chestplate',
-			variables: { '--rc-layer-1-tint': '#9e643f' },
+			variables: { '--rc-layer-1-tint': '#a06540' },
 			before: { image: 'items/_leather_armor/leather_chestplate_overlay', mask: 'items/_leather_armor/leather_chestplate_overlay' },
 			variants: [{
 				suffix: 'trim-minecraft_quartz',
@@ -48,7 +48,7 @@ describe('generateStylesheet', () => {
 	});
 
 	it('emits tinted layered items with variables and trim variants', () => {
-		expect(sheet).toContain('--rc-layer-1-tint: #9e643f;');
+		expect(sheet).toContain('--rc-layer-1-tint: #a06540;');
 		expect(sheet).toContain('.rc-item.rc-minecraft_leather_chestplate:before');
 		expect(sheet).toContain('.rc-item.rc-minecraft_leather_chestplate.rc-trim-minecraft_quartz:before');
 	});
