@@ -236,6 +236,31 @@ async function exportPack(
 	};
 }
 
+const vanillaPacks = new Map<string, Promise<Pack>>();
+
+/** A version's pack as the CLI exports it, once per version: an export is seconds of CPU, and the tests only read it. */
+function vanillaPack(version: string): Promise<Pack> {
+	let pack = vanillaPacks.get(version);
+	if (!pack) {
+		pack = exportVanillaPack(version);
+		vanillaPacks.set(version, pack);
+	}
+	return pack;
+}
+
+async function exportVanillaPack(version: string): Promise<Pack> {
+	const resources = await prepareVersionResources({ version, jar: vanillaJar(version) });
+	const classes = new JarClassReader(vanillaJar(version));
+	// What the CLI does for a version with no mappings
+	const behaviourFrom = version === '1.13.2' ? { version: '1.14.4', classes: new JarClassReader(vanillaJar('1.14.4')) } : undefined;
+	try {
+		return await exportPack(version, resources, undefined, classes, behaviourFrom);
+	} finally {
+		await classes.close();
+		await behaviourFrom?.classes.close();
+	}
+}
+
 function referencedModels(pack: Pack): string[] {
 	return Object.values(pack.blockStates)
 		.flatMap(definition => definition.variants ?? definition.multipart ?? [])
@@ -428,16 +453,7 @@ const CASES: VersionCase[] = [
 
 describe.each(CASES)('block pack for $version', (testCase) => {
 	it('exports a self-contained pack with no silent drops', { timeout: 180000 }, async () => {
-		const resources = await prepareVersionResources({
-			version: testCase.version,
-			jar: vanillaJar(testCase.version),
-		});
-		const classes = new JarClassReader(vanillaJar(testCase.version));
-		// What the CLI does for a version with no mappings
-		const behaviourFrom = testCase.version === '1.13.2' ? { version: '1.14.4', classes: new JarClassReader(vanillaJar('1.14.4')) } : undefined;
-		const pack = await exportPack(testCase.version, resources, undefined, classes, behaviourFrom);
-		await classes.close();
-		await behaviourFrom?.classes.close();
+		const pack = await vanillaPack(testCase.version);
 
 		expect(pack.result.blocks).toBeGreaterThanOrEqual(testCase.blocks);
 		expect(pack.result.models).toBeGreaterThanOrEqual(testCase.models);
@@ -623,8 +639,7 @@ describe.each(CASES)('block pack for $version', (testCase) => {
 
 describe('block pack contents', () => {
 	it('carries variants, multipart, animation and layers through', { timeout: 180000 }, async () => {
-		const resources = await prepareVersionResources({ version: '26.2', jar: vanillaJar('26.2') });
-		const pack = await exportPack('26.2', resources);
+		const pack = await vanillaPack('26.2');
 
 		// A weighted variant list emits whole; taking the first would leave grass
 		// with one rotation instead of four.
@@ -681,18 +696,12 @@ describe('block pack contents', () => {
 		 * foliage did not exist yet, and nothing newer than it — and 1.18.2, whose jar has no biome data
 		 * at all, comes out as its own frozen table exactly.
 		 */
-		const modern = await exportPack('1.19.4-biomes', await prepareVersionResources({
-			version: '1.19.4',
-			jar: vanillaJar('1.19.4'),
-		}));
+		const modern = await vanillaPack('1.19.4');
 		expect(modern.biomes?.['minecraft:swamp']).toBeDefined();
 		expect(modern.biomes?.['minecraft:swamp'].dryFoliage).toBeUndefined();
 		expect(modern.biomes?.['minecraft:swamp']).toMatchObject({ modifier: 'swamp', water: '#617b64' });
 
-		const legacy = await exportPack('1.18.2-biomes', await prepareVersionResources({
-			version: '1.18.2',
-			jar: vanillaJar('1.18.2'),
-		}));
+		const legacy = await vanillaPack('1.18.2');
 		expect(legacy.biomes).toEqual(vanillaBiomesFor('1.18.2'));
 		// Nothing from a later version leaks into one that ships its own biomes
 		expect(modern.biomes?.['minecraft:cherry_grove']).toBeUndefined();
@@ -835,8 +844,7 @@ describe('block pack contents', () => {
 		// 26.2 ships `block/oak_sign_rot_0` and friends, with the rotation
 		// variants vanilla never used to carry. Substituting over that would
 		// replace the game's own shape with an approximation of it.
-		const resources = await prepareVersionResources({ version: '26.2', jar: vanillaJar('26.2') });
-		const pack = await exportPack('26.2', resources);
+		const pack = await vanillaPack('26.2');
 		expect(pack.blockStates['minecraft:oak_sign'].variants?.[0].apply[0].model).toMatch(/^minecraft:/);
 		expect(Object.keys(pack.models).filter(id => id.startsWith('rendermite:block/') && id.includes('sign'))).toEqual([]);
 		// Chests are still code-drawn even in the newest version.
